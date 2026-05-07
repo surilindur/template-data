@@ -1,0 +1,31 @@
+<%
+const label = (await querySelect(`
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+  SELECT DISTINCT ?label WHERE
+  {
+    ?term skos:prefLabel ?label .
+  }
+`, [{ term }]))?.label
+
+const structuresExist = await queryAsk(`
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX sio: <http://semanticscience.org/resource/>
+
+  ASK WHERE
+  {
+    ?S rdf:type sio:SIO_011120 .
+    ?S sio:SIO_000011 ?term .
+    ?S sio:SIO_000300 ?V .
+  }
+`, [{ term }])
+
+const linkUrl = term.value.replace(/.+\/CHEMBL([0-9]+)$/u, 'https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL$1')
+const imageUrl = term.value.replace(/.+\/CHEMBL([0-9]+)$/u, 'https://idsm.elixir-czech.cz/chemweb/chembl/compound/svg?id=$1')
+%>
+
+<% if (structuresExist) { %>
+<img src="<%= imageUrl %>" alt="" aria-hidden="true">
+<% } %>
+
+<a rel="external" href="<%= linkUrl %>" target="_blank" title="opens in new tab"><%= label?.value ?? term.value %></a>

@@ -1,0 +1,54 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/mona/Spectrum.vm
+
+const splashVisualisations = (await querySelectAll(`
+  PREFIX obo: <http://purl.obolibrary.org/obo/>
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX mona: <https://idsm.elixir-czech.cz/rdf/mona/>
+  PREFIX sio: <http://semanticscience.org/resource/>
+
+  SELECT DISTINCT ?value FROM mona: WHERE
+  {
+    ?term sio:SIO_000008 ?S .
+    ?S rdf:type obo:MS_1002599 .
+    ?S sio:SIO_000300 ?value .
+  }
+`, [{ term }])).map(b => visualiseTerm(b.value))
+
+const peaks = await querySelectAll(`
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX mona: <https://idsm.elixir-czech.cz/rdf/mona/>
+  PREFIX sio: <http://semanticscience.org/resource/>
+
+  SELECT DISTINCT ?position ?annotation FROM mona: WHERE
+  {
+    ?term sio:SIO_000369 ?peak .
+    ?peak sio:SIO_000056 ?position .
+    ?peak sio:SIO_000255 / sio:SIO_000300 ?annotation .
+  }
+  ORDER BY ?position
+`, [{ term }])
+
+const spectrumUrl = term.value.replace(/.+\/(.+)_MS$/, 'https://idsm.elixir-czech.cz/chemweb/mona/compound/spectrum?id=$1')
+%>
+
+<% if (splashVisualisations.length > 0) { %>
+<dl>
+  <dt>Splash</dt>
+  <% for (const visualisation of splashVisualisations) { %>
+  <dd><%~ await visualisation %></dd>
+  <% } %>
+</dl>
+<% } %>
+
+<div class="spectrum" data-source="<%= spectrumUrl %>"></div>
+
+<% if (peaks.length > 0) { %>
+<h2>Annotated peaks</h2>
+
+<dl>
+  <% for (const peak of peaks) { %>
+  <dt><%= peak.position.value %></dt>
+  <dd class="prewrap"><%= peak.annotation.value %></dd>
+  <% } %>
+</dl>
+<% } %>

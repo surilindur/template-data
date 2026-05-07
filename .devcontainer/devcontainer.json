@@ -1,0 +1,29 @@
+{
+  "name": "Node.js & TypeScript",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:dev-26",
+  "onCreateCommand": "npm install --force --global corepack",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "digitalbrainstem.javascript-ejs-support",
+        "editorconfig.editorconfig",
+        "github.vscode-github-actions",
+        "ms-azuretools.vscode-containers",
+        "oxc.oxc-vscode",
+        "rdfox.rdfox-rdf"
+      ],
+      "settings": {
+        "editor.defaultFormatter": "oxc.oxc-vscode",
+        "editor.formatOnSave": true,
+        "files.associations": {
+          "*.ejs": "html",
+          "*.eta": "html"
+        },
+        "emmet.includeLanguages": {
+          "ejs": "html",
+          "eta": "html"
+        }
+      }
+    }
+  }
+}

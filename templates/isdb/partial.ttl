@@ -1,0 +1,18 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "ISDB Partial Templates" ;
+    schema:description "Collection of partial templates for visualising entities from the ISDB dataset." ;
+    schema:targetProduct <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
+
+<#compound> a schema:SoftwareSourceCode ;
+    schema:pattern "/isdb/.+_CMPD$" ;
+    schema:text <file://./partial/Compound.eta> .
+
+<#experiment> a schema:SoftwareSourceCode ;
+    schema:pattern "/isdb/.+_EXP$" ;
+    schema:text <file://./partial/Experiment.eta> .
+
+<#spectrum> a schema:SoftwareSourceCode ;
+    schema:pattern "/isdb/.+_MS$" ;
+    schema:text <file://./partial/Spectrum.eta> .

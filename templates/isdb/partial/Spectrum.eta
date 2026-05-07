@@ -1,0 +1,6 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/isdb/Spectrum.vm
+
+const spectrumUrl = term.value.replace(/.+\/(.+)_MS$/, 'https://idsm.elixir-czech.cz/chemweb/isdb/compound/spectrum?id=$1')
+%>
+
+<div class="spectrum" data-source="<%= spectrumUrl %>"></div>

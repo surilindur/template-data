@@ -1,0 +1,97 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/pubchem/Gene.vm
+
+const title = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+  SELECT DISTINCT ?title FROM pubchem:gene WHERE
+  {
+    ?term skos:prefLabel ?title .
+  }
+`, [{ term }]))?.title
+
+const symbol = (await querySelect(`
+  PREFIX bao: <http://www.bioassayontology.org/bao#>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX sio: <http://semanticscience.org/resource/>
+
+  SELECT DISTINCT ?symbol FROM pubchem:gene WHERE
+  {
+    ?term bao:BAO_0002870 / sio:SIO_000300 ?symbol .
+  }
+`, [{ term }]))?.symbol
+
+const organism = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX up: <http://purl.uniprot.org/core/>
+
+  SELECT DISTINCT ?organism FROM pubchem:gene WHERE
+  {
+    ?term up:organism ?organism .
+  }
+`, [{ term }]))?.organism
+
+const alternativeTitleVisualisations = (await querySelectAll(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+  SELECT DISTINCT ?title FROM pubchem:gene WHERE
+  {
+    ?term skos:altLabel ?title .
+  }
+`, [{ term }])).map(a => visualiseTerm(a.title))
+
+const pathwayVisualisations = (await querySelectAll(`
+  PREFIX bp: <http://www.biopax.org/release/biopax-level3.owl#>
+  PREFIX obo: <http://purl.obolibrary.org/obo/>
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+  SELECT DISTINCT ?pathway WHERE
+  {
+    ?pathway rdf:type bp:Pathway .
+    ?pathway obo:RO_0000057 ?term .
+  }
+`, [{ term }])).map(p => visualiseTerm(p.pathway))
+
+const pubChemUrl = term.value.replace(/.+\/GID(.+)$/, 'https://www.ncbi.nlm.nih.gov/gene/?term=$1')
+%>
+
+<h1>
+  <%= title?.value ?? pubChemUrl %>
+  <small>
+    [<a rel="external" href="<%= pubChemUrl %>" target="_blank" title="opens in new tab">PubChem</a>]
+  </small>
+</h1>
+
+<% if (symbol || organism) { %>
+<h2>Description</h2>
+
+<dl>
+  <% if (symbol) { %>
+  <dt>Symbol</dt>
+  <dd><%~ await visualiseTerm(symbol) %></dd>
+  <% } %>
+  <% if (organism) { %>
+  <dt>Organism</dt>
+  <dd><%~ await visualiseTerm(organism) %></dd>
+  <% } %>
+</dl>
+<% } %>
+
+<% if (alternativeTitleVisualisations.length > 0) { %>
+<dl>
+  <dt>Alternative titles</dt>
+  <% for (const visualisation of alternativeTitleVisualisations) { %>
+  <dd><%~ await visualisation %></dd>
+  <% } %>
+</dl>
+<% } %>
+
+<% if (pathwayVisualisations.length > 0) { %>
+<dl>
+  <dt>Pathways</dt>
+  <% for (const visualisation of pathwayVisualisations) { %>
+  <dd><%~ await visualisation %></dd>
+  <% } %>
+</dl>
+<% } %>

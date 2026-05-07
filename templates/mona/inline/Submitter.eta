@@ -1,0 +1,20 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/mona/Submitter.vm
+
+const name = (await querySelect(`
+  PREFIX mona: <https://idsm.elixir-czech.cz/rdf/mona/>
+  PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+
+  SELECT DISTINCT ?name FROM mona: WHERE
+  {
+    ?term vcard:given-name|vcard:hasGivenName ?given_name .
+
+    OPTIONAL {
+      ?term vcard:family-name|vcard:hasFamilyName ?family_name .
+    }
+
+    BIND(CONCAT(?given_name, IF(BOUND(?family_name), " ", ""), COALESCE(?family_name, "")) AS ?name)
+  }
+`, [{ term }]))?.name
+%>
+
+<a rel="external" href="<%= term.value %>" target="_blank" title="opens in new tab"><%= name?.value ?? term.value %></a>

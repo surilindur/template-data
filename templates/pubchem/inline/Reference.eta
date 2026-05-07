@@ -1,0 +1,30 @@
+<% // Added template
+
+let label = term
+let publication = undefined
+
+const data = (await querySelect(`
+  PREFIX dcterms: <http://purl.org/dc/terms/>
+  PREFIX prism: <http://prismstandard.org/namespaces/basic/3.0/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?title ?date ?publication FROM pubchem:reference WHERE
+  {
+    ?term dcterms:title ?title .
+    ?term dcterms:date ?date .
+    ?term prism:publicationName ?publication .
+  }
+`, [{ term }]))
+
+if (data) {
+  const year = new Date(data.date.value).getFullYear()
+  label = data.title
+  publication = `${data.publication.value}, ${year}`
+}
+%>
+
+<a rel="external" href="<%= term.value %>" target="_blank" title="opens in new tab"><%= label.value ?? term.value %></a>
+
+<% if (publication) { %>
+<small><%= publication %></small>
+<% } %>

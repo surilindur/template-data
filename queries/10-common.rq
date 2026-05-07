@@ -1,0 +1,12 @@
+# Add common metadata to every template, without manually copying it to every file.
+
+PREFIX schema: <https://schema.org/>
+
+INSERT
+{
+    ?template schema:programmingLanguage "Eta" .
+}
+WHERE
+{
+    ?template a schema:SoftwareSourceCode .
+}

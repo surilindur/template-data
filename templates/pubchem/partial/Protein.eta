@@ -1,0 +1,62 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/pubchem/Protein.vm
+
+const labelVisualisations = (await querySelectAll(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+  SELECT DISTINCT ?label FROM pubchem:protein WHERE
+  {
+    ?term skos:prefLabel ?label
+  }
+`, [{ term }])).map(b => visualiseTerm(b.label))
+
+const organismVisualisations = (await querySelectAll(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX up: <http://purl.uniprot.org/core/>
+
+  SELECT DISTINCT ?organism FROM pubchem:protein WHERE
+  {
+    ?term up:organism ?organism
+  }
+`, [{ term }])).map(b => visualiseTerm(b.organism))
+
+const pathwayVisualisations = (await querySelectAll(`
+  PREFIX bp: <http://www.biopax.org/release/biopax-level3.owl#>
+  PREFIX obo: <http://purl.obolibrary.org/obo/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+  SELECT DISTINCT ?pathway FROM pubchem:pathway WHERE
+  {
+    ?pathway rdf:type bp:Pathway.
+    ?pathway obo:RO_0000057 ?term.
+  }
+`, [{ term }])).map(b => visualiseTerm(b.pathway))
+
+const pubChemUrl = term.value.replace(/.+\/ACC(.+)$/, 'https://www.ncbi.nlm.nih.gov/protein/$1')
+%>
+
+<h1>
+  <%= labelVisualisations.length > 0 ? await labelVisualisations[0] : pubChemUrl %>
+  <small>
+    [<a rel="external" href="<%= pubChemUrl %>" target="_blank" title="opens in new tab">PubChem</a>]
+  </small>
+</h1>
+
+<% if (organismVisualisations.length > 0) { %>
+<dl>
+  <dt>Organisms</dt>
+  <% for (const visualisation of organismVisualisations) { %>
+  <dd><%~ await visualisation %></dd>
+  <% } %>
+</dl>
+<% } %>
+
+<% if (pathwayVisualisations.length > 0) { %>
+<dl>
+  <dt>Pathways</dt>
+  <% for (const visualisation of pathwayVisualisations) { %>
+  <dd><%~ await visualisation %></dd>
+  <% } %>
+</dl>
+<% } %>

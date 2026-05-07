@@ -1,0 +1,17 @@
+# Add default target type of SHACL IRI to all templates missing one
+
+PREFIX schema: <https://schema.org/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+INSERT
+{
+    ?template schema:target sh:IRI .
+}
+WHERE
+{
+    ?template a schema:SoftwareSourceCode .
+
+    FILTER NOT EXISTS {
+        ?template schema:target ?target .
+    }
+}

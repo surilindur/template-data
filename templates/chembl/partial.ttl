@@ -1,0 +1,10 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "ChEMBL Partial Templates" ;
+    schema:description "Collection of partial templates for visualising entities from the ChEMBL dataset." ;
+    schema:targetProduct <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
+
+<#substance> a schema:SoftwareSourceCode ;
+    schema:pattern "/CHEMBL(.+)$" ;
+    schema:text <file://./partial/Substance.eta> .
