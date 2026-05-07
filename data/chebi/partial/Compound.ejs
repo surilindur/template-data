@@ -1,0 +1,132 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/chebi/Class.vm
+
+const name = (await querySelect(`
+  PREFIX ebi: <http://rdf.ebi.ac.uk/dataset/>
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+  SELECT DISTINCT ?name FROM ebi:chebi WHERE
+  {
+    ?this rdfs:label ?name .
+  }
+`, [{ this: term }])).at(0)?.name
+
+const structuresExist = await queryAsk(`
+  PREFIX ebi: <http://rdf.ebi.ac.uk/dataset/>
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX sio: <http://semanticscience.org/resource/>
+
+  ASK FROM ebi:chebi WHERE
+  {
+    ?S rdf:type sio:SIO_011120 .
+    ?S sio:SIO_000011 ?this .
+    ?S sio:SIO_000300 ?V .
+  }
+`, [{ this: term }])
+
+const descriptorVisualisations = (await querySelect(`
+  PREFIX chebi: <http://purl.obolibrary.org/obo/chebi/>
+  PREFIX ebi: <http://rdf.ebi.ac.uk/dataset/>
+
+  SELECT DISTINCT ?title ?value FROM ebi:chebi WHERE
+  {
+    {
+      VALUES ?title {"molecular formula"}
+      ?this chebi:formula ?value .
+    }
+    UNION
+    {
+      VALUES ?title {"average mass"}
+      ?this chebi:mass ?value .
+    }
+    UNION
+    {
+      VALUES ?title {"monoisotopic mass"}
+      ?this chebi:monoisotopicmass ?value .
+    }
+    UNION
+    {
+      VALUES ?title {"net charge"}
+      ?this chebi:charge ?value .
+    }
+    UNION
+    {
+      VALUES ?title {"SMILES"}
+      ?this chebi:smiles ?value .
+    }
+    UNION
+    {
+      VALUES ?title {"IUPAC InChI"}
+      ?this chebi:inchi ?value .
+    }
+    UNION
+    {
+      VALUES ?title {"IUPAC InChIKey"}
+      ?this chebi:inchikey ?value .
+    }
+  }
+`, [{ this: term }])).map(b => ({ title: b.title.value, value: visualiseTerm(b.value) }))
+
+const synonymVisualisations = (await querySelect(`
+  PREFIX ebi: <http://rdf.ebi.ac.uk/dataset/>
+  PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
+
+  SELECT DISTINCT ?name FROM ebi:chebi WHERE
+  {
+    ?this oboInOwl:hasRelatedSynonym|oboInOwl:hasExactSynonym ?name.
+  }
+`, [{ this: term }])).map(b => visualiseTerm(b.name))
+
+const regex = /.+\/CHEBI_(.+)$/
+const chebiUrl = term.value.replace(regex, 'https://www.ebi.ac.uk/chebi/searchId.do?chebiId=CHEBI:$1')
+const imageUrl = term.value.replace(regex, 'https://idsm.elixir-czech.cz/chemweb/chebi/compound/svg?id=$1')
+%>
+
+<table>
+  <tbody>
+    <tr>
+      <th>ChEBI</th>
+      <td>
+        <a href="<%= chebiUrl %>"><%= chebiUrl %></a>
+      </td>
+    </tr>
+    <% if (name) { %>
+    <tr>
+      <th>Name</th>
+      <td><%- await visualiseTerm(name) %></td>
+    </tr>
+    <% } %>
+    <% if (structuresExist) { %>
+    <tr>
+      <th>Structure</th>
+      <td>
+        <svg data-source="<%= imageUrl %>"></svg>
+      </td>
+    </tr>
+    <% } %>
+    <% if (synonymVisualisations.length > 0) { %>
+    <tr>
+      <th>Synonyms</th>
+      <td>
+        <% for (const visualisation of synonymVisualisations) { %>
+        <%- await visualisation %>
+        <% } %>
+      </td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>
+
+<% if (descriptorVisualisations.length > 0) { %>
+<h1>Descriptors</h1>
+
+<table>
+  <tbody>
+    <% for (const descriptor of descriptorVisualisations) { %>
+    <tr>
+      <th><%= descriptor.title %></th>
+      <td><%- await descriptor.value %></td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>
+<% } %>

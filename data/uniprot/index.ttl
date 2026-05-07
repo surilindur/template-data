@@ -1,0 +1,10 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "UniProt Templates" ;
+    schema:description "Collection of templates for visualising entities from the UniProt dataset." .
+
+<#protein> a schema:SoftwareSourceCode ;
+    schema:pattern "/uniprot/[A-Z][0-9]+" ;
+    schema:text <file://./inline/Protein.ejs> ;
+    schema:target <https://sparql.uniprot.org/sparql> .

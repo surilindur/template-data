@@ -1,0 +1,9 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "MeSH Templates" ;
+    schema:description "Collection of templates for visualising entities from the MeSH dataset." .
+
+<#mesh> a schema:SoftwareSourceCode ;
+    schema:pattern "/mesh/" ;
+    schema:text <file://./inline/Mesh.ejs> .

@@ -1,0 +1,39 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/pubchem/Patent.vm
+
+let details = undefined
+
+let title = (await querySelect(`
+  PREFIX epo: <http://data.epo.org/linked-data/def/patent/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?title FROM pubchem:patent WHERE
+  {
+    ?this epo:titleOfInvention ?title .
+  }
+`, [{ this: term }])).at(0)?.title
+
+const data = (await querySelect(`
+  PREFIX epo: <http://data.epo.org/linked-data/def/patent/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?title ?date ?number FROM pubchem:patent WHERE
+  {
+    ?this epo:titleOfInvention ?title .
+    ?this epo:publicationNumber ?number .
+    ?this epo:publicationDate ?date .
+  }
+`, [{ this: term }])).at(0)
+
+if (data) {
+  const year = new Date(data.date.value).getFullYear()
+  title = data.title
+  details = `${data.number.value} (${year})`
+}
+%>
+
+<span class="column">
+  <a href="<%= term.value %>"><%= title?.value ?? term.value %></a>
+  <% if (details) { %>
+  <small><%= details %></small>
+  <% } %>
+</span>

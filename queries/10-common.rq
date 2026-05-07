@@ -1,0 +1,19 @@
+PREFIX schema: <https://schema.org/>
+
+INSERT
+{
+    GRAPH ?g
+    {
+        ?template schema:codeSampleType "template" .
+        ?template schema:programmingLanguage "ejs" .
+        ?template schema:runtimePlatform "ES6" .
+        ?template schema:targetProduct <https://idsm.localhost/sparql> .
+    }
+}
+WHERE
+{
+    GRAPH ?g
+    {
+        ?template a schema:SoftwareSourceCode .
+    }
+}

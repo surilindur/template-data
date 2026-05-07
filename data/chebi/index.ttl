@@ -1,0 +1,13 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "ChEBI Templates" ;
+    schema:description "Collection of templates for visualising entities from the ChEBI dataset." .
+
+<#compound> a schema:SoftwareSourceCode ;
+    schema:pattern "/CHEBI_.+$" ;
+    schema:text <file://./inline/Compound.ejs> .
+
+<#compound-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/CHEBI_.+$" ;
+    schema:text <file://./partial/Compound.ejs> .

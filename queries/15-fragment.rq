@@ -1,0 +1,18 @@
+PREFIX schema: <https://schema.org/>
+
+INSERT
+{
+    GRAPH ?g
+    {
+        ?template schema:codeSampleType "fragment" .
+    }
+}
+WHERE
+{
+    GRAPH ?g
+    {
+        ?template a schema:SoftwareSourceCode .
+
+        FILTER(STRENDS(STR(?template), "-fragment"))
+    }
+}
