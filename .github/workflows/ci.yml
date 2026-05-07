@@ -30,7 +30,6 @@ jobs:
         run: |
           docker run \
             --rm \
-            --userns keep-id \
             --volume ./data:/tmp/data:ro,Z \
             --volume ./queries:/tmp/queries:ro,Z \
             --volume ./dist:/tmp/dist:rw,Z \
