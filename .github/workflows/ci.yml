@@ -33,7 +33,7 @@ jobs:
             --volume ./data:/tmp/data:ro,Z \
             --volume ./queries:/tmp/queries:ro,Z \
             --volume ./dist:/tmp/dist:rw,Z \
-            "localhost/${{ env.RDFUTILS_TAG }}" \
+            "${{ env.RDFUTILS_TAG }}" \
             compile \
             --data /tmp/data \
             --queries /tmp/queries \
