@@ -1,5 +1,5 @@
 {
-  "name": "Alpine Linux Python 3",
+  "name": "Alpine Linux",
   "build": {
     "dockerfile": "./Containerfile"
   },
