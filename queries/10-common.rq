@@ -7,7 +7,7 @@ INSERT
     ?template schema:codeSampleType "template" .
     ?template schema:programmingLanguage "eta" .
     ?template schema:runtimePlatform "ES6" .
-    ?template schema:targetProduct <https://idsm.localhost/sparql> .
+    ?template schema:targetProduct <https://idsm.elixir-czech.cz/sparql> .
 }
 WHERE
 {
