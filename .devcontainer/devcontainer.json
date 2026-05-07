@@ -1,0 +1,23 @@
+{
+  "name": "Alpine Linux",
+  "build": {
+    "dockerfile": "./Containerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "digitalbrainstem.javascript-ejs-support",
+        "github.vscode-github-actions",
+        "ms-azuretools.vscode-containers",
+        "rdfox.rdfox-rdf"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "emmet.includeLanguages": {
+          "ejs": "html",
+          "jinja-html": "html"
+        }
+      }
+    }
+  }
+}
