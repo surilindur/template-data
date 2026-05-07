@@ -1,0 +1,17 @@
+<% // Generic template for literals
+
+const datatypeLabel = (await querySelect(`
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+  SELECT DISTINCT ?label WHERE {
+    ?this rdfs:label ?label .
+  }
+`, [{ this: term.datatype }])).at(0)?.label
+%>
+
+<span class="column">
+  <%= term.value %>
+  <small>
+    <a href="<%= term.datatype.value %>"><%= datatypeLabel?.value ?? term.datatype.value %></a>
+  </small>
+</span>

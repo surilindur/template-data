@@ -1,0 +1,14 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/chembl/TargetComponent.vm
+
+const description = (await querySelect(`
+  PREFIX ebi: <http://rdf.ebi.ac.uk/dataset/>
+  PREFIX dcterms: <http://purl.org/dc/terms/>
+
+  SELECT DISTINCT ?description FROM ebi:chembl WHERE
+  {
+    ?this dcterms:description ?description .
+  }
+`, [{ this: term }])).at(0)?.description
+%>
+
+<a href="<%= term.value %>"><%= description?.value ?? term.value %></a>

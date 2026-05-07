@@ -1,0 +1,37 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/isdb/TypedDescriptor.vm
+
+const label = (await querySelect(`
+  PREFIX dataset: <http://bioinfo.iocb.cz/dataset/>
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+  PREFIX isdb: <https://idsm.elixir-czech.cz/rdf/isdb/>
+
+  SELECT DISTINCT ?label FROM isdb: FROM dataset:ontology WHERE
+  {
+    ?this rdf:type ?type .
+    ?type rdfs:label ?label .
+  }
+`, [{ this: term }])).at(0)?.label
+
+const typeData = (await querySelect(`
+  PREFIX dataset: <http://bioinfo.iocb.cz/dataset/>
+  PREFIX isdb: <https://idsm.elixir-czech.cz/rdf/isdb/>
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+  SELECT DISTINCT ?type ?label FROM isdb: FROM dataset:ontology WHERE
+  {
+    ?this rdf:type ?type .
+    ?type rdfs:label ?label .
+  }
+`, [{ this: term }])).at(0)
+%>
+
+<span class="column">
+  <a href="<%= term.value %>"><%= label?.value ?? term.value %></a>
+  <% if (typeData) { %>
+  <small>
+    <a href="<%= typeData.type.value %>"><%= typeData.label.value %></a>
+  </small>
+  <% } %>
+</span>

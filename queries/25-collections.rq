@@ -1,0 +1,19 @@
+PREFIX schema: <https://schema.org/>
+
+INSERT
+{
+    GRAPH ?g
+    {
+        ?collection schema:hasPart ?template .
+    }
+}
+WHERE
+{
+    GRAPH ?g
+    {
+        ?collection a schema:Collection .
+        ?template a schema:SoftwareSourceCode .
+
+        FILTER(STRSTARTS(STR(?template), STR(?collection)))
+    }
+}

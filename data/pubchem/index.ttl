@@ -1,0 +1,93 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "PubChem Templates" ;
+    schema:description "Collection of templates for visualising entities from the PubChem dataset." .
+
+<#author> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/author/" ;
+    schema:text <file://./inline/Author.ejs> .
+
+<#bioassay-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/bioassay/" ;
+    schema:text <file://./partial/Bioassay.ejs> .
+
+<#book> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/book/" ;
+    schema:text <file://./inline/Book.ejs> .
+
+<#cell> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/cell/" ;
+    schema:text <file://./inline/Cell.ejs> .
+
+<#compound> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/compound/" ;
+    schema:text <file://./inline/Compound.ejs> .
+
+<#compound-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/compound/" ;
+    schema:text <file://./partial/Compound.ejs> .
+
+<#compounddescriptor> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/compounddescriptor/" ;
+    schema:text <file://./inline/CompoundDescriptor.ejs> .
+
+<#conserveddomain-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/conserveddomain/" ;
+    schema:text <file://./partial/ConservedDomain.ejs> .
+
+<#endpoint> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/endpoint/" ;
+    schema:text <file://./inline/Endpoint.ejs> .
+
+<#gene> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/gene/" ;
+    schema:text <file://./inline/Gene.ejs> .
+
+<#gene-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/gene/" ;
+    schema:text <file://./partial/Gene.ejs> .
+
+<#grant> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/grant/" ;
+    schema:text <file://./inline/Grant.ejs> .
+
+<#patent> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/patent/" ;
+    schema:text <file://./inline/Patent.ejs> .
+
+<#pathway> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/pathway/" ;
+    schema:text <file://./inline/Pathway.ejs> .
+
+<#pathway-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/pathway/" ;
+    schema:text <file://./partial/Pathway.ejs> .
+
+<#protein> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/protein/" ;
+    schema:text <file://./inline/Protein.ejs> .
+
+<#protein-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/protein/" ;
+    schema:text <file://./partial/Protein.ejs> .
+
+<#reference> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/reference/" ;
+    schema:text <file://./inline/Reference.ejs> .
+
+<#reference-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/reference/" ;
+    schema:text <file://./partial/Reference.ejs> .
+
+<#source> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/source/" ;
+    schema:text <file://./inline/Source.ejs> .
+
+<#substance> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/substance/" ;
+    schema:text <file://./inline/Substance.ejs> .
+
+<#substance-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/substance/" ;
+    schema:text <file://./partial/Substance.ejs> .

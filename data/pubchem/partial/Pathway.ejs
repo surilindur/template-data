@@ -1,0 +1,83 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/pubchem/Pathway.vm
+
+const title = (await querySelect(`
+  PREFIX dcterms: <http://purl.org/dc/terms/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?title FROM pubchem:pathway WHERE
+  {
+    ?this dcterms:title ?title .
+  }
+`, [{ this: term }])).at(0)?.title
+
+const match = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+  SELECT DISTINCT ?match FROM pubchem:pathway WHERE
+  {
+    ?this skos:exactMatch ?match .
+  }
+`, [{ this: term }])).at(0)?.match
+
+const organismVisualisations = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX up: <http://purl.uniprot.org/core/>
+
+  SELECT DISTINCT ?organism FROM pubchem:pathway WHERE
+  {
+    ?this up:organism ?organism .
+  }
+`, [{ this: term }])).map(b => visualiseTerm(b.organism))
+
+const componentVisualisations = (await querySelect(`
+  PREFIX bp: <http://www.biopax.org/release/biopax-level3.owl#>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?component FROM pubchem:pathway WHERE
+  {
+    ?this bp:pathwayComponent ?component .
+  }
+`, [{ this: term }])).map(b => visualiseTerm(b.component))
+%>
+
+<table>
+  <tbody>
+    <% if (match) { %>
+    <tr>
+      <th>Source</th>
+      <td>
+        <a href="<%= match.value %>"><%= match.value %></a>
+      </td>
+    </tr>
+    <% } %>
+    <% if (title) { %>
+    <tr>
+      <th>Title</th>
+      <td><%- await visualiseTerm(title) %></td>
+    </tr>
+    <% } %>
+    <% if (organismVisualisations.length > 0) { %>
+    <tr>
+      <th>Organisms</th>
+      <td>
+        <span class="column">
+          <% for (const visualisation of organismVisualisations) { %>
+          <%- await visualisation %>
+          <% } %>
+        </span>
+      </td>
+    </tr>
+    <% } %>
+    <% if (componentVisualisations.length > 0) { %>
+    <tr>
+      <th>Components</th>
+      <td>
+        <% for (const visualisation of componentVisualisations) { %>
+        <%- await visualisation %>
+        <% } %>
+      </td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>

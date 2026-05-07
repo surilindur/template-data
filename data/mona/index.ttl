@@ -1,0 +1,49 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "MoNA Templates" ;
+    schema:description "Collection of templates for visualising entities from the MoNA dataset." .
+
+<#compound> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_CMPD$" ;
+    schema:text <file://./inline/Compound.ejs> .
+
+<#compound-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_CMPD$" ;
+    schema:text <file://./partial/Compound.ejs> .
+
+<#descriptor> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_DESC$" ;
+    schema:text <file://./inline/Descriptor.ejs> .
+
+<#experiment> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_EXP$" ;
+    schema:text <file://./inline/Experiment.ejs> .
+
+<#experiment-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_EXP$" ;
+    schema:text <file://./partial/Experiment.ejs> .
+
+<#library-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_library$" ;
+    schema:text <file://./partial/Library.ejs> .
+
+<#peak> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_PEAK$" ;
+    schema:text <file://./inline/Peak.ejs> .
+
+<#spectrum-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_MS$" ;
+    schema:text <file://./partial/Spectrum.ejs> .
+
+<#submitter> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_submitter$" ;
+    schema:text <file://./inline/Submitter.ejs> .
+
+<#submitter-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_submitter$" ;
+    schema:text <file://./partial/Submitter.ejs> .
+
+<#typeddescriptor> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_TDES$" ;
+    schema:text <file://./inline/TypedDescriptor.ejs> .

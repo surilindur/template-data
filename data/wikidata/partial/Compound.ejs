@@ -1,0 +1,44 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/wikidata/Compound.vm
+
+const label = (await querySelect(`
+  PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+  SELECT DISTINCT ?label WHERE {
+    SERVICE <https://query.wikidata.org/sparql> {
+      ?this wdt:P662 ?label .
+    }
+  }
+`, [{ this: term }])).at(0)?.label
+
+const structuresExist = await queryAsk(`
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX cheminf: <http://semanticscience.org/resource/>
+  PREFIX sio: <http://semanticscience.org/resource/>
+
+  ASK WHERE
+  {
+    ?this sio:SIO_000008 ?S.
+    ?S rdf:type cheminf:CHEMINF_000018.
+    ?S sio:SIO_000300 ?V.
+  }
+`, [{ this }])
+
+const imageUrl = this.value.replace(/.+\/Q([0-9]+)$/, 'https://idsm.elixir-czech.cz/chemweb/wikidata/compound/svg?id=$1')
+%>
+
+<table>
+  <tbody>
+    <tr>
+      <th>Label</th>
+      <td><%= label?.value %></td>
+    </tr>
+    <% if (structuresExist) { %>
+    <tr>
+      <th>Structure</th>
+      <td>
+        <svg data-source="<%= imageUrl %>"></svg>
+      </td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>

@@ -1,0 +1,41 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "ChEMBL Templates" ;
+    schema:description "Collection of templates for visualising entities from the ChEMBL dataset." .
+
+<#assay> a schema:SoftwareSourceCode ;
+    schema:pattern "/chembl/assay/" ;
+    schema:text <file://./inline/Assay.ejs> .
+
+<#biocomponent> a schema:SoftwareSourceCode ;
+    schema:pattern "/chembl/biocomponent/" ;
+    schema:text <file://./inline/BioComponent.ejs> .
+
+<#cellline> a schema:SoftwareSourceCode ;
+    schema:pattern "/chembl/cellline/" ;
+    schema:text <file://./inline/CellLine.ejs> .
+
+<#drugindication> a schema:SoftwareSourceCode ;
+    schema:pattern "/chembl/drugindication/" ;
+    schema:text <file://./inline/DrugIndication.ejs> .
+
+<#mechanism> a schema:SoftwareSourceCode ;
+    schema:pattern "/chembl/mechanism/" ;
+    schema:text <file://./inline/Mechanism.ejs> .
+
+<#source> a schema:SoftwareSourceCode ;
+    schema:pattern "/chembl/source/" ;
+    schema:text <file://./inline/Source.ejs> .
+
+<#substance> a schema:SoftwareSourceCode ;
+    schema:pattern "/CHEMBL(.+)$" ;
+    schema:text <file://./inline/Substance.ejs> .
+
+<#substance-fragment> a schema:SoftwareSourceCode ;
+    schema:pattern "/CHEMBL(.+)$" ;
+    schema:text <file://./partial/Substance.ejs> .
+
+<#targetcomponent> a schema:SoftwareSourceCode ;
+    schema:pattern "/chembl/targetcomponent/" ;
+    schema:text <file://./inline/TargetComponent.ejs> .
