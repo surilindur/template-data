@@ -6,24 +6,24 @@
 
 <#compound> a schema:SoftwareSourceCode ;
     schema:pattern "/isdb/.+_CMPD$" ;
-    schema:text <file://./inline/Compound.ejs> .
+    schema:text <file://./inline/Compound.eta> .
 
 <#compound-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/isdb/.+_CMPD$" ;
-    schema:text <file://./partial/Compound.ejs> .
+    schema:text <file://./partial/Compound.eta> .
 
 <#descriptor> a schema:SoftwareSourceCode ;
     schema:pattern "/isdb/.+_DESC$" ;
-    schema:text <file://./inline/Descriptor.ejs> .
+    schema:text <file://./inline/Descriptor.eta> .
 
 <#experiment> a schema:SoftwareSourceCode ;
     schema:pattern "/isdb/.+_EXP$" ;
-    schema:text <file://./partial/Experiment.ejs> .
+    schema:text <file://./partial/Experiment.eta> .
 
 <#spectrum> a schema:SoftwareSourceCode ;
     schema:pattern "/isdb/.+_MS$" ;
-    schema:text <file://./partial/Spectrum.ejs> .
+    schema:text <file://./partial/Spectrum.eta> .
 
 <#typeddescriptor> a schema:SoftwareSourceCode ;
     schema:pattern "/isdb/.+_TD$" ;
-    schema:text <file://./inline/TypedDescriptor.ejs> .
+    schema:text <file://./inline/TypedDescriptor.eta> .

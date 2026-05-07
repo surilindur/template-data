@@ -1,19 +1,16 @@
+# Add links between templates and collections.
+
 PREFIX schema: <https://schema.org/>
 
 INSERT
 {
-    GRAPH ?g
-    {
-        ?collection schema:hasPart ?template .
-    }
+    ?collection schema:hasPart ?template .
+    ?template schema:isPartOf ?collection .
 }
 WHERE
 {
-    GRAPH ?g
-    {
-        ?collection a schema:Collection .
-        ?template a schema:SoftwareSourceCode .
+    ?collection a schema:Collection .
+    ?template a schema:SoftwareSourceCode .
 
-        FILTER(STRSTARTS(STR(?template), STR(?collection)))
-    }
+    FILTER(STRSTARTS(STR(?template), STR(?collection)))
 }

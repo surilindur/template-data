@@ -1,18 +1,14 @@
+# Add fragment sample type to every template that ends in "-fragment".
+
 PREFIX schema: <https://schema.org/>
 
 INSERT
 {
-    GRAPH ?g
-    {
-        ?template schema:codeSampleType "fragment" .
-    }
+    ?template schema:codeSampleType "fragment" .
 }
 WHERE
 {
-    GRAPH ?g
-    {
-        ?template a schema:SoftwareSourceCode .
+    ?template a schema:SoftwareSourceCode .
 
-        FILTER(STRENDS(STR(?template), "-fragment"))
-    }
+    FILTER(STRENDS(STR(?template), "-fragment"))
 }

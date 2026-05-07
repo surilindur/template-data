@@ -13,9 +13,13 @@
       ],
       "settings": {
         "editor.formatOnSave": true,
+        "files.associations": {
+          "*.ejs": "html",
+          "*.eta": "html"
+        },
         "emmet.includeLanguages": {
-          "ejs": "html",
-          "jinja-html": "html"
+          "eta": "html",
+          "ejs": "html"
         }
       }
     }

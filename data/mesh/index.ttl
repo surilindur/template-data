@@ -6,4 +6,4 @@
 
 <#mesh> a schema:SoftwareSourceCode ;
     schema:pattern "/mesh/" ;
-    schema:text <file://./inline/Mesh.ejs> .
+    schema:text <file://./inline/Mesh.eta> .

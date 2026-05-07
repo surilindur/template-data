@@ -6,44 +6,44 @@
 
 <#compound> a schema:SoftwareSourceCode ;
     schema:pattern "/mona/.+_CMPD$" ;
-    schema:text <file://./inline/Compound.ejs> .
+    schema:text <file://./inline/Compound.eta> .
 
 <#compound-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/mona/.+_CMPD$" ;
-    schema:text <file://./partial/Compound.ejs> .
+    schema:text <file://./partial/Compound.eta> .
 
 <#descriptor> a schema:SoftwareSourceCode ;
     schema:pattern "/mona/.+_DESC$" ;
-    schema:text <file://./inline/Descriptor.ejs> .
+    schema:text <file://./inline/Descriptor.eta> .
 
 <#experiment> a schema:SoftwareSourceCode ;
     schema:pattern "/mona/.+_EXP$" ;
-    schema:text <file://./inline/Experiment.ejs> .
+    schema:text <file://./inline/Experiment.eta> .
 
 <#experiment-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/mona/.+_EXP$" ;
-    schema:text <file://./partial/Experiment.ejs> .
+    schema:text <file://./partial/Experiment.eta> .
 
 <#library-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/mona/.+_library$" ;
-    schema:text <file://./partial/Library.ejs> .
+    schema:text <file://./partial/Library.eta> .
 
 <#peak> a schema:SoftwareSourceCode ;
     schema:pattern "/mona/.+_PEAK$" ;
-    schema:text <file://./inline/Peak.ejs> .
+    schema:text <file://./inline/Peak.eta> .
 
 <#spectrum-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/mona/.+_MS$" ;
-    schema:text <file://./partial/Spectrum.ejs> .
+    schema:text <file://./partial/Spectrum.eta> .
 
 <#submitter> a schema:SoftwareSourceCode ;
     schema:pattern "/mona/.+_submitter$" ;
-    schema:text <file://./inline/Submitter.ejs> .
+    schema:text <file://./inline/Submitter.eta> .
 
 <#submitter-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/mona/.+_submitter$" ;
-    schema:text <file://./partial/Submitter.ejs> .
+    schema:text <file://./partial/Submitter.eta> .
 
 <#typeddescriptor> a schema:SoftwareSourceCode ;
     schema:pattern "/mona/.+_TDES$" ;
-    schema:text <file://./inline/TypedDescriptor.ejs> .
+    schema:text <file://./inline/TypedDescriptor.eta> .
