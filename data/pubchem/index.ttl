@@ -6,88 +6,88 @@
 
 <#author> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/author/" ;
-    schema:text <file://./inline/Author.ejs> .
+    schema:text <file://./inline/Author.eta> .
 
 <#bioassay-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/bioassay/" ;
-    schema:text <file://./partial/Bioassay.ejs> .
+    schema:text <file://./partial/Bioassay.eta> .
 
 <#book> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/book/" ;
-    schema:text <file://./inline/Book.ejs> .
+    schema:text <file://./inline/Book.eta> .
 
 <#cell> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/cell/" ;
-    schema:text <file://./inline/Cell.ejs> .
+    schema:text <file://./inline/Cell.eta> .
 
 <#compound> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/compound/" ;
-    schema:text <file://./inline/Compound.ejs> .
+    schema:text <file://./inline/Compound.eta> .
 
 <#compound-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/compound/" ;
-    schema:text <file://./partial/Compound.ejs> .
+    schema:text <file://./partial/Compound.eta> .
 
 <#compounddescriptor> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/compounddescriptor/" ;
-    schema:text <file://./inline/CompoundDescriptor.ejs> .
+    schema:text <file://./inline/CompoundDescriptor.eta> .
 
 <#conserveddomain-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/conserveddomain/" ;
-    schema:text <file://./partial/ConservedDomain.ejs> .
+    schema:text <file://./partial/ConservedDomain.eta> .
 
 <#endpoint> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/endpoint/" ;
-    schema:text <file://./inline/Endpoint.ejs> .
+    schema:text <file://./inline/Endpoint.eta> .
 
 <#gene> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/gene/" ;
-    schema:text <file://./inline/Gene.ejs> .
+    schema:text <file://./inline/Gene.eta> .
 
 <#gene-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/gene/" ;
-    schema:text <file://./partial/Gene.ejs> .
+    schema:text <file://./partial/Gene.eta> .
 
 <#grant> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/grant/" ;
-    schema:text <file://./inline/Grant.ejs> .
+    schema:text <file://./inline/Grant.eta> .
 
 <#patent> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/patent/" ;
-    schema:text <file://./inline/Patent.ejs> .
+    schema:text <file://./inline/Patent.eta> .
 
 <#pathway> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/pathway/" ;
-    schema:text <file://./inline/Pathway.ejs> .
+    schema:text <file://./inline/Pathway.eta> .
 
 <#pathway-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/pathway/" ;
-    schema:text <file://./partial/Pathway.ejs> .
+    schema:text <file://./partial/Pathway.eta> .
 
 <#protein> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/protein/" ;
-    schema:text <file://./inline/Protein.ejs> .
+    schema:text <file://./inline/Protein.eta> .
 
 <#protein-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/protein/" ;
-    schema:text <file://./partial/Protein.ejs> .
+    schema:text <file://./partial/Protein.eta> .
 
 <#reference> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/reference/" ;
-    schema:text <file://./inline/Reference.ejs> .
+    schema:text <file://./inline/Reference.eta> .
 
 <#reference-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/reference/" ;
-    schema:text <file://./partial/Reference.ejs> .
+    schema:text <file://./partial/Reference.eta> .
 
 <#source> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/source/" ;
-    schema:text <file://./inline/Source.ejs> .
+    schema:text <file://./inline/Source.eta> .
 
 <#substance> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/substance/" ;
-    schema:text <file://./inline/Substance.ejs> .
+    schema:text <file://./inline/Substance.eta> .
 
 <#substance-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/pubchem/substance/" ;
-    schema:text <file://./partial/Substance.ejs> .
+    schema:text <file://./partial/Substance.eta> .

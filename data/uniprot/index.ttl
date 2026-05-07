@@ -6,5 +6,5 @@
 
 <#protein> a schema:SoftwareSourceCode ;
     schema:pattern "/uniprot/[A-Z][0-9]+" ;
-    schema:text <file://./inline/Protein.ejs> ;
+    schema:text <file://./inline/Protein.eta> ;
     schema:target <https://sparql.uniprot.org/sparql> .

@@ -6,16 +6,16 @@
 
 <#literal> a schema:SoftwareSourceCode ;
     schema:pattern "^(?![a-z]+:).+$" ;
-    schema:text <file://./inline/Literal.ejs> .
+    schema:text <file://./inline/Literal.eta> .
 
 <#literal-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "^(?![a-z]+:).+$" ;
-    schema:text <file://./partial/Literal.ejs> .
+    schema:text <file://./partial/Literal.eta> .
 
 <#namednode> a schema:SoftwareSourceCode ;
     schema:pattern "^[a-z]+:.+$" ;
-    schema:text <file://./inline/NamedNode.ejs> .
+    schema:text <file://./inline/NamedNode.eta> .
 
 <#properties-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "^[a-z]+:.+$" ;
-    schema:text <file://./partial/Properties.ejs> .
+    schema:text <file://./partial/Properties.eta> .

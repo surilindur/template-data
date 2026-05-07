@@ -6,8 +6,8 @@
 
 <#compound> a schema:SoftwareSourceCode ;
     schema:pattern "/CHEBI_.+$" ;
-    schema:text <file://./inline/Compound.ejs> .
+    schema:text <file://./inline/Compound.eta> .
 
 <#compound-fragment> a schema:SoftwareSourceCode ;
     schema:pattern "/CHEBI_.+$" ;
-    schema:text <file://./partial/Compound.ejs> .
+    schema:text <file://./partial/Compound.eta> .
