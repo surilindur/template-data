@@ -1,0 +1,2 @@
+*.ttl linguist-detectable=true linguist-language=Turtle
+*.rq linguist-detectable=true linguist-language=SPARQL
