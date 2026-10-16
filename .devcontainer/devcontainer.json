@@ -1,17 +1,20 @@
 {
-  "name": "Alpine Linux",
+  "name": "Node.js & TypeScript",
   "build": {
-    "dockerfile": "./Containerfile"
+    "dockerfile": "Containerfile"
   },
   "customizations": {
     "vscode": {
       "extensions": [
         "digitalbrainstem.javascript-ejs-support",
+        "editorconfig.editorconfig",
         "github.vscode-github-actions",
         "ms-azuretools.vscode-containers",
+        "oxc.oxc-vscode",
         "rdfox.rdfox-rdf"
       ],
       "settings": {
+        "editor.defaultFormatter": "oxc.oxc-vscode",
         "editor.formatOnSave": true,
         "files.associations": {
           "*.ejs": "html",
