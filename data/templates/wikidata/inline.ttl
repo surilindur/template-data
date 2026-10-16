@@ -1,0 +1,11 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "Wikidata Inline Templates" ;
+    schema:description "Collection of inline templates for visualising entities from the Wikidata dataset." ;
+    schema:target <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
+
+<#compound> a schema:SoftwareSourceCode ;
+    schema:codeSampleType "inline" ;
+    schema:pattern "/entity/Q[0-9]+" ;
+    schema:text <file://./inline/Compound.eta> .

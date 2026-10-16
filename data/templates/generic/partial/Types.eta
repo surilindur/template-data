@@ -1,0 +1,103 @@
+<% // Details template for type hierarchy visualisation
+
+const label = (await querySelect(`
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+  SELECT DISTINCT ?label WHERE
+  {
+    ?term rdfs:label|skos:prefLabel ?label .
+  }
+`, [{ term }])).at(0)?.label?.value ?? term.value
+
+const parents = {
+  [term.value]: { id: term.value, label }
+}
+
+const children = {
+  [term.value]: { id: term.value, label }
+}
+
+const directSuperClasses = await querySelect(`
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+  SELECT DISTINCT ?uri ?label WHERE
+  {
+    ?term rdfs:subClassOf ?uri .
+
+    OPTIONAL {
+      ?uri rdfs:label|skos:prefLabel ?label .
+    }
+
+    FILTER(!STRSTARTS(STR(?uri), "http://blank/"))
+  }
+`, [{ term }])
+
+for (const bindings of directSuperClasses) {
+  parents[bindings.uri.value] = {
+    id: bindings.uri.value,
+    label: bindings.label?.value ?? bindings.uri.value,
+    parentId: term.value,
+    relation: 'supertype'
+  }
+}
+
+const directSubClasses = await querySelect(`
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+  SELECT DISTINCT ?uri ?label WHERE
+  {
+    ?uri rdfs:subClassOf ?term .
+
+    OPTIONAL {
+      ?uri rdfs:label|skos:prefLabel ?label .
+    }
+
+    FILTER(!STRSTARTS(STR(?uri), "http://blank/"))
+  }
+`, [{ term }])
+
+for (const bindings of directSubClasses) {
+  children[bindings.uri.value] = {
+    id: bindings.uri.value,
+    label: bindings.label?.value ?? bindings.uri.value,
+    parentId: term.value,
+    relation: 'subtype'
+  }
+}
+
+const directTypes = await querySelect(`
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+  SELECT DISTINCT ?uri ?label WHERE
+  {
+    ?term rdf:type ?uri .
+
+    OPTIONAL {
+      ?uri rdfs:label|skos:prefLabel ?label .
+    }
+
+    FILTER(!STRSTARTS(STR(?uri), "http://blank/"))
+  }
+`, [{ term }])
+
+for (const bindings of directTypes) {
+  parents[bindings.uri.value] = {
+    id: bindings.uri.value,
+    label: bindings.label?.value ?? bindings.uri.value,
+    parentId: term.value,
+    relation: 'type'
+  }
+}
+
+const output = { parents: Object.values(parents), children: Object.values(children) }
+%>
+
+<% if (directTypes.length > 0 || directSubClasses.length > 0 || directSuperClasses.length > 0) { %>
+<h2>Type hierarchy sample</h2>
+<span class="hierarchy"><%= JSON.stringify(output) %></span>
+<% } %>

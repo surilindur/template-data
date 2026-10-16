@@ -1,0 +1,12 @@
+# Remove partial templates.
+
+PREFIX schema: <https://schema.org/>
+
+DELETE
+{
+    ?partial ?p ?o .
+}
+WHERE
+{
+    ?partial schema:codeSampleType "partial" .
+}

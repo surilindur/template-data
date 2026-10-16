@@ -1,0 +1,18 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "Generic Inline Templates" ;
+    schema:description "Collection of inline templates for visualising generic RDF terms." ;
+    schema:target <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
+
+<#literal> a schema:SoftwareSourceCode ;
+    schema:codeSampleType "inline" ;
+    schema:pattern "^(?![a-z]+:)" ;
+    schema:text <file://./inline/Literal.eta> ;
+    schema:position 0 .
+
+<#namednode> a schema:SoftwareSourceCode ;
+    schema:codeSampleType "inline" ;
+    schema:pattern "^[a-z]+:" ;
+    schema:text <file://./inline/NamedNode.eta> ;
+    schema:position 0 .

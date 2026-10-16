@@ -1,0 +1,46 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "ChEMBL Inline Templates" ;
+    schema:description "Collection of inline templates for visualising entities from the ChEMBL dataset." ;
+    schema:target <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
+
+<#assay> a schema:SoftwareSourceCode ;
+    schema:codeSampleType "inline" ;
+    schema:pattern "/chembl/assay/" ;
+    schema:text <file://./inline/Assay.eta> .
+
+<#biocomponent> a schema:SoftwareSourceCode ;
+    schema:codeSampleType "inline" ;
+    schema:pattern "/chembl/biocomponent/" ;
+    schema:text <file://./inline/BioComponent.eta> .
+
+<#cellline> a schema:SoftwareSourceCode ;
+    schema:codeSampleType "inline" ;
+    schema:pattern "/chembl/cellline/" ;
+    schema:text <file://./inline/CellLine.eta> .
+
+<#drugindication> a schema:SoftwareSourceCode ;
+    schema:codeSampleType "inline" ;
+    schema:pattern "/chembl/drugindication/" ;
+    schema:text <file://./inline/DrugIndication.eta> .
+
+<#mechanism> a schema:SoftwareSourceCode ;
+    schema:codeSampleType "inline" ;
+    schema:pattern "/chembl/mechanism/" ;
+    schema:text <file://./inline/Mechanism.eta> .
+
+<#source> a schema:SoftwareSourceCode ;
+    schema:codeSampleType "inline" ;
+    schema:pattern "/chembl/source/" ;
+    schema:text <file://./inline/Source.eta> .
+
+<#substance> a schema:SoftwareSourceCode ;
+    schema:codeSampleType "inline" ;
+    schema:pattern "/CHEMBL(.+)$" ;
+    schema:text <file://./inline/Substance.eta> .
+
+<#targetcomponent> a schema:SoftwareSourceCode ;
+    schema:codeSampleType "inline" ;
+    schema:pattern "/chembl/targetcomponent/" ;
+    schema:text <file://./inline/TargetComponent.eta> .

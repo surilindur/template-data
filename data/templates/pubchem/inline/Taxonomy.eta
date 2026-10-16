@@ -1,0 +1,14 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/pubchem/Taxonomy.vm
+
+const label = (await querySelect(`
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?label FROM pubchem:taxonomy WHERE
+  {
+    ?term skos:prefLabel ?label .
+  }
+`, [{ term }])).at(0)?.label
+%>
+
+<a href="<%= term.value %>"><%= label?.value ?? term.value %></a>

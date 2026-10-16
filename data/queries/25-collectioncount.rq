@@ -1,0 +1,24 @@
+# Add links between sub-collections.
+
+PREFIX schema: <https://schema.org/>
+
+DELETE
+{
+    ?collection schema:description ?description .
+}
+INSERT
+{
+    ?collection schema:description ?description_with_count .
+}
+WHERE
+{
+    ?collection a schema:Collection .
+    ?collection schema:description ?description .
+    {
+        SELECT (COUNT(?template) AS ?template_count) WHERE {
+            ?collection schema:hasPart ?template .
+            ?template a schema:SoftwareSourceCode .
+        }
+    }
+    BIND(CONCAT(?description, "The collection contains ", STR(?template_count), " templates in total.") AS ?description_with_count)
+}

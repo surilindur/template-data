@@ -1,0 +1,16 @@
+# Add links between sub-collections.
+
+PREFIX schema: <https://schema.org/>
+
+INSERT
+{
+    ?collection schema:hasPart ?subcollection .
+    ?subcollection schema:isPartOf ?collection .
+}
+WHERE
+{
+    ?collection a schema:Collection .
+    ?subcollection a schema:Collection .
+
+    FILTER(STRSTARTS(STR(?subcollection), STR(?collection)))
+}
