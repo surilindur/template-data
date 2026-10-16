@@ -5,7 +5,8 @@
     "lib": ["esnext"],
     "types": ["node"],
     "noEmit": true,
+    "skipLibCheck": true,
     "strict": true
   },
-  "include": ["bin/"]
+  "include": ["bin/", "src/", "test/", "vitest.config.ts"]
 }
