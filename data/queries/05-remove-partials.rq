@@ -9,4 +9,5 @@ DELETE
 WHERE
 {
     ?partial schema:codeSampleType "partial" .
+    ?partial ?p ?o .
 }
