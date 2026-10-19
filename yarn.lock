@@ -882,7 +882,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oclif/core@npm:^5.0.0, @oclif/core@npm:^5.1.2":
+"@oclif/core@npm:^5.0.0, @oclif/core@npm:^5.1.8":
   version: 5.1.8
   resolution: "@oclif/core@npm:5.1.8"
   dependencies:
@@ -908,38 +908,38 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oclif/plugin-help@npm:^7.0.2":
-  version: 7.0.4
-  resolution: "@oclif/plugin-help@npm:7.0.4"
+"@oclif/plugin-help@npm:^7.0.4":
+  version: 7.0.5
+  resolution: "@oclif/plugin-help@npm:7.0.5"
   dependencies:
-    "@oclif/core": "npm:^5.1.2"
-  checksum: 10/2cf46b86d4ea6615562d580454b3f05ec15f4ac3233ddd3d734386fd539d7dc7bda74adfaee74f2b26dcf7da6fa9151916c99b0a495cb32cfa6dfe0fea49deea
+    "@oclif/core": "npm:^5.1.8"
+  checksum: 10/06a866c3317fa3f3153112f0f21fb9c5f0beb0df2dd6e6001bb8025e7e2b95015d5fca88930fe8cb5afc773799919235d699cb30745e60a6371b658066e9df8e
   languageName: node
   linkType: hard
 
 "@oclif/plugin-not-found@npm:^4.0.0":
-  version: 4.0.4
-  resolution: "@oclif/plugin-not-found@npm:4.0.4"
+  version: 4.0.5
+  resolution: "@oclif/plugin-not-found@npm:4.0.5"
   dependencies:
     "@inquirer/prompts": "npm:^7.10.1"
-    "@oclif/core": "npm:^5.1.2"
+    "@oclif/core": "npm:^5.1.8"
     ansis: "npm:^3.17.0"
     fast-levenshtein: "npm:^3.0.0"
-  checksum: 10/fbf809ba51eb56d95937478e12bfeb6c17a390876ecf12df0af5f25023e9746fe582d3391934a3d6dbf3f03abb36582cd7f0fd268849ba1da7e5adc8efdcec75
+  checksum: 10/218c100fb2882cac135eb145b5579f0505e437edf5e7f6ac6b8373455856c9d6a47d69633c24962fce7a6cdebed88bb2393cb751f3ab6b006d2e7cb8d8edbf6f
   languageName: node
   linkType: hard
 
-"@oclif/plugin-warn-if-update-available@npm:^4.0.0":
-  version: 4.0.3
-  resolution: "@oclif/plugin-warn-if-update-available@npm:4.0.3"
+"@oclif/plugin-warn-if-update-available@npm:^4.0.3":
+  version: 4.0.4
+  resolution: "@oclif/plugin-warn-if-update-available@npm:4.0.4"
   dependencies:
-    "@oclif/core": "npm:^5.1.2"
+    "@oclif/core": "npm:^5.1.8"
     ansis: "npm:^3.17.0"
     debug: "npm:^4.4.3"
     http-call: "npm:^5.2.2"
     lodash: "npm:^4.18.1"
     registry-auth-token: "npm:^5.1.1"
-  checksum: 10/5b606f028ceb505be6db324677f8f960d67af9b07b1cd971932a28f3c69362e1898a6bd5ef0543f44ea627a03fac8a13bac14398e825ff5a990a62c1146cae55
+  checksum: 10/11b626b60231320cb7dc3c9b9078396d6dfe12efd170d186c665185ad3cf2317709e313450387a0ecd88bcd204267a642c2908e3fc26477078a1d25e6c80f820
   languageName: node
   linkType: hard
 
@@ -2051,9 +2051,9 @@ __metadata:
   linkType: hard
 
 "electron-to-chromium@npm:^1.5.439":
-  version: 1.5.458
-  resolution: "electron-to-chromium@npm:1.5.458"
-  checksum: 10/89611395d96f0d334bdb22b17661df99cd806191110824f37aecfc2fd0889d320633b3db35fae6d6dd6503b674b3722f73ed7af765db927d4bd7bb8e5430e114
+  version: 1.5.459
+  resolution: "electron-to-chromium@npm:1.5.459"
+  checksum: 10/3a66593d190445b640f33750ff8b30c9046705385885587b65ed5f2070a80c1f4b347ed86f30acb27e742a164e99c5af10146594554bd029aeb13c1af7f064dd
   languageName: node
   linkType: hard
 
@@ -2650,9 +2650,9 @@ __metadata:
   linkType: hard
 
 "lilconfig@npm:^3.1.3":
-  version: 3.1.3
-  resolution: "lilconfig@npm:3.1.3"
-  checksum: 10/b932ce1af94985f0efbe8896e57b1f814a48c8dbd7fc0ef8469785c6303ed29d0090af3ccad7e36b626bfca3a4dc56cc262697e9a8dd867623cf09a39d54e4c3
+  version: 3.1.4
+  resolution: "lilconfig@npm:3.1.4"
+  checksum: 10/354a80812a3f98e3198c44e48c1ee6763a0596c99013c34b2fa013e466e74cc381bcdfe5a796591f7d0d03ee31117c9dd74267f2b8b3dfb43e0d1ef25c7a6783
   languageName: node
   linkType: hard
 
@@ -2882,8 +2882,8 @@ __metadata:
   linkType: hard
 
 "oclif@npm:^6.0.0":
-  version: 6.0.8
-  resolution: "oclif@npm:6.0.8"
+  version: 6.0.10
+  resolution: "oclif@npm:6.0.10"
   dependencies:
     "@aws-sdk/client-cloudfront": "npm:^3.1147.0"
     "@aws-sdk/client-s3": "npm:^3.1079.0"
@@ -2891,9 +2891,9 @@ __metadata:
     "@inquirer/input": "npm:^2.2.4"
     "@inquirer/select": "npm:^2.5.0"
     "@oclif/core": "npm:^5.0.0"
-    "@oclif/plugin-help": "npm:^7.0.2"
+    "@oclif/plugin-help": "npm:^7.0.4"
     "@oclif/plugin-not-found": "npm:^4.0.0"
-    "@oclif/plugin-warn-if-update-available": "npm:^4.0.0"
+    "@oclif/plugin-warn-if-update-available": "npm:^4.0.3"
     ansis: "npm:^3.16.0"
     async-retry: "npm:^1.3.3"
     change-case: "npm:^4"
@@ -2910,7 +2910,7 @@ __metadata:
     validate-npm-package-name: "npm:^5.0.1"
   bin:
     oclif: bin/run.js
-  checksum: 10/9de3dd9994edc2abc73c887eae64972061fe23ab1587fb7bb7ac05be1b90d71b190eebb6f1a7c2403afaeca5f1b75cdfb7bee2b54b1f6c1b29b1b9476d02e9a0
+  checksum: 10/d332312c43c454dc62bfc2deece2bb3607b488da2360d7338fb6771f679109398fa58f2553e9c063ab62dbbcda3a058cdfc6d71cde1520a8da2d40b662b10352
   languageName: node
   linkType: hard
 
@@ -2995,9 +2995,9 @@ __metadata:
   linkType: hard
 
 "oxigraph@npm:^0.5.0":
-  version: 0.5.11
-  resolution: "oxigraph@npm:0.5.11"
-  checksum: 10/4a8746f0c89dca82d585ef5a68127f4c94f61af079f6dc7441b1d3357499cc17d01d74e996ea3ae4f9b28bef95cb95cf88448f6e1cadc130aeee8edc1c819363
+  version: 0.5.12
+  resolution: "oxigraph@npm:0.5.12"
+  checksum: 10/34bce8a49fed6e399ebaa81fd8e9711ba0fa75f5e5b4839b2f1c2ea859d79ff926a1b82ba3e2ed0c964452139cb02a19f1eaa88ef22c539adcd684f460101f4c
   languageName: node
   linkType: hard
 
@@ -3153,13 +3153,13 @@ __metadata:
   linkType: hard
 
 "postcss@npm:^8.5.29":
-  version: 8.5.30
-  resolution: "postcss@npm:8.5.30"
+  version: 8.5.31
+  resolution: "postcss@npm:8.5.31"
   dependencies:
     nanoid: "npm:^3.3.20"
     picocolors: "npm:^1.1.1"
     source-map-js: "npm:^1.2.2"
-  checksum: 10/f7c7fdb1fc69d73d88522da220ecf99ef8de9b2eb7df2d0ceb1e8c42d7a7cc44864c98cb89dc145a79a59187a63f986af466ec6fd642c8365ad276f71c052efe
+  checksum: 10/d2a3415681570c4687cbb34d7a9cdb570619da73b764229260f7c7337d2359cffa1045f4081a4599bd0b9320bd23b05f9915057f7b13ad9534b0121c2e9de564
   languageName: node
   linkType: hard
 

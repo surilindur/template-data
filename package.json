@@ -10,7 +10,7 @@
   ],
   "type": "module",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc --project tsconfig.build.json",
     "format": "oxfmt",
     "lint": "oxlint",
     "test": "vitest run --project node --coverage"
