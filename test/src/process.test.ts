@@ -104,7 +104,7 @@ describe("Process", () => {
       );
     });
 
-    it("maps index files to the base IRI root", async () => {
+    it("maps index files to the base IRI", async () => {
       await fsPromises.writeFile(path.join(dataDir, "index.ttl"), validTurtle);
 
       const loadSpy = vi
@@ -117,7 +117,7 @@ describe("Process", () => {
         validTurtle,
         expect.objectContaining({
           format: "text/turtle",
-          base_iri: expect.objectContaining({ value: "https://base.example/" }),
+          base_iri: expect.objectContaining({ value: "https://base.example/index" }),
         }),
       );
     });
@@ -125,13 +125,11 @@ describe("Process", () => {
     it("handles parse errors gracefully and continues", async () => {
       await fsPromises.writeFile(path.join(dataDir, "broken.ttl"), "not valid turtle @@@ {{{");
       await fsPromises.writeFile(path.join(dataDir, "good.ttl"), validTurtle);
-      const errorSpy = vi.spyOn(instance, "error").mockImplementation(() => {});
+      const errorSpy = vi.spyOn(instance, "error").mockImplementation((() => {}) as any);
 
       const store = await instance.loadRdfData(dataDir, "https://base.example/");
 
-      expect(errorSpy).toHaveBeenCalledWith(
-        expect.stringContaining("Failed to parse"),
-      );
+      expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining("Failed to parse"));
       // The good file should still be loaded
       expect([...store.match()].length).toBeGreaterThan(0);
     });
@@ -228,14 +226,12 @@ describe("Process", () => {
       await fsPromises.writeFile(path.join(queriesDir, "bad.sparql"), "INVALID SPARQL @@@ {{{");
       const goodQuery = 'INSERT { <http://ex.org/s> <http://ex.org/p> "o" } WHERE {}';
       await fsPromises.writeFile(path.join(queriesDir, "good.rq"), goodQuery);
-      const errorSpy = vi.spyOn(instance, "error").mockImplementation(() => {});
+      const errorSpy = vi.spyOn(instance, "error").mockImplementation((() => {}) as any);
 
       const store = new Store();
       await instance.applyUpdateQueries(queriesDir, store);
 
-      expect(errorSpy).toHaveBeenCalledWith(
-        expect.stringContaining("Failed to apply"),
-      );
+      expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining("Failed to apply"));
       // The good query should still be applied
       expect([...store.match()].length).toBeGreaterThan(0);
     });
