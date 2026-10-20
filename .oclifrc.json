@@ -1,0 +1,6 @@
+{
+  "bin": "templates",
+  "dirname": "bin",
+  "commands": "./src",
+  "topicSeparator": " "
+}

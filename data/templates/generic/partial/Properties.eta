@@ -1,0 +1,44 @@
+<% // Details template for property visualisation
+
+const propertyLimit = 500
+
+const properties = term.termType === 'NamedNode' ? await querySelect(`
+  SELECT DISTINCT ?property ?value WHERE {
+    ?term ?property ?value .
+  } LIMIT ${propertyLimit}
+`, [{ term }]) : []
+
+properties.sort((a, b) => a.property.value < b.property.value ? -1 : 1)
+
+const visualisationPromises = properties.map(p => ({
+  key: visualiseTerm(p.property),
+  value: visualiseTerm(p.value),
+}))
+%>
+
+<% if (visualisationPromises.length > 0) { %>
+<h2>Properties</h2>
+<table>
+  <tbody>
+    <% for (const { key, value } of visualisationPromises) { %>
+    <tr>
+      <th>
+        <div class="term">
+          <%- await key %>
+        </div>
+      </th>
+      <td>
+        <div class="term">
+          <%- await value %>
+        </div>
+      </td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>
+
+<% if (visualisationPromises.length === propertyLimit) { %>
+<p>Only the first <%= propertyLimit %> properties are displayed for performance reasons. Please run a full query on the
+  subject to access more properties as needed.</p>
+<% } %>
+<% } %>

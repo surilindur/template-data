@@ -1,0 +1,15 @@
+# Add common metadata to every template, without manually copying it to every file.
+
+PREFIX schema: <https://schema.org/>
+
+INSERT
+{
+    ?template schema:codeSampleType "inline" .
+    ?template schema:programmingLanguage "EJS" .
+    ?template schema:runtimePlatform "ES6" .
+    ?template schema:targetProduct <https://idsm.elixir-czech.cz/sparql> .
+}
+WHERE
+{
+    ?template a schema:SoftwareSourceCode .
+}

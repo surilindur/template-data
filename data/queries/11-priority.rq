@@ -1,0 +1,16 @@
+# Add default priority to all templates missing one
+
+PREFIX schema: <https://schema.org/>
+
+INSERT
+{
+    ?template schema:position 0 .
+}
+WHERE
+{
+    ?template a schema:SoftwareSourceCode .
+
+    FILTER NOT EXISTS {
+        ?template schema:position ?priority .
+    }
+}

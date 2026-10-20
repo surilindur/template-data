@@ -1,0 +1,17 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/drugbank/Compound.vm
+
+const label = (await querySelect(`
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+  SELECT DISTINCT ?label WHERE {
+    ?term rdfs:label ?label .
+  }
+`, [{ term }])).at(0)?.label
+
+const imageUrl = term.value.replace(/.+\/DB([0-9]+)$/, 'https://idsm.elixir-czech.cz/chemweb/drugbank/compound/svg?id=$1')
+%>
+
+<span>
+  <object type="image/svg+xml" data="<%= imageUrl %>"></object>
+  <a href="<%= term.value %>"><%= label?.value ?? term.value %></a>
+</span>

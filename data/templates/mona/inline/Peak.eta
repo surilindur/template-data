@@ -1,0 +1,27 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/mona/Peak.vm
+
+const label = (await querySelect(`
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+  SELECT DISTINCT ?label WHERE {
+    ?term rdfs:label ?label .
+  }
+`, [{ term }])).at(0)?.label
+
+const data = (await querySelect(`
+  PREFIX mona: <https://idsm.elixir-czech.cz/rdf/mona/>
+  PREFIX sio: <http://semanticscience.org/resource/>
+
+  SELECT DISTINCT ?position ?annotation FROM mona: WHERE
+  {
+    ?term sio:SIO_000056 ?position .
+    ?term sio:SIO_000255 / sio:SIO_000300 ?annotation .
+  }
+`, [{ term }])).at(0)
+%>
+
+<a href="<%= term.value %>"><%= label?.value ?? term.value %></a>
+
+<% if (data) { %>
+<small>peak at <%= data.position.value %> m/z (<%= data.annotation.value %>)</small>
+<% } %>
