@@ -94,10 +94,10 @@ for (const bindings of directTypes) {
   }
 }
 
-const output = { parents: Object.values(parents), children: Object.values(children) }
+const typeData = { parents: Object.values(parents), children: Object.values(children) }
 %>
 
 <% if (directTypes.length > 0 || directSubClasses.length > 0 || directSuperClasses.length > 0) { %>
 <h2>Type hierarchy sample</h2>
-<span class="hierarchy"><%= JSON.stringify(output) %></span>
+<span class="hierarchy"><%= JSON.stringify(typeData) %></span>
 <% } %>

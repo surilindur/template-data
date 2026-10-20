@@ -78,7 +78,7 @@ const synonymVisualisations = compound ? (await querySelect(`
 
 const regex = /.+\/[S,C]ID(.+)$/
 const pubChemUrl = term.value.replace(regex, 'https://pubchem.ncbi.nlm.nih.gov/substance/$1')
-const imageUrl = compound.value.replace(regex, 'https://idsm.elixir-czech.cz/chemweb/pubchem/compound/svg?id=$1')
+const imageUrl = compound?.value.replace(regex, 'https://idsm.elixir-czech.cz/chemweb/pubchem/compound/svg?id=$1')
 %>
 
 <table>

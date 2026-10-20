@@ -54,5 +54,5 @@ const imageUrl = substance?.compound?.value?.replace(/.+\/pubchem\/compound\/CID
   <% if (structuresExist) { %>
   <object type="image/svg+xml" data="<%= imageUrl %>"></object>
   <% } %>
-  <a href="<%= term.value %>"><%= compound?.name?.value ?? labe?.value ?? term.value %></a>
+  <a href="<%= term.value %>"><%= compound?.name?.value ?? label?.value ?? term.value %></a>
 </span>

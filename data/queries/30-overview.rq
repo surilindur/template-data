@@ -12,5 +12,8 @@ WHERE
     ?collection a schema:Collection .
     ?subcollection a schema:Collection .
 
-    FILTER(STRSTARTS(STR(?subcollection), STR(?collection)))
+    FILTER(
+        STRSTARTS(STR(?subcollection), STR(?collection)) &&
+        ?subcollection != ?collection
+    )
 }
