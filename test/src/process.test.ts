@@ -10,6 +10,7 @@ describe("Process", () => {
   let tempDir: string;
   let dataDir: string;
   let queriesDir: string;
+  let instance: Process;
 
   beforeEach(async () => {
     // Create real temp directories for filesystem-based tests
@@ -19,8 +20,9 @@ describe("Process", () => {
     queriesDir = path.join(root, "queries");
     await fsPromises.mkdir(dataDir, { recursive: true });
     await fsPromises.mkdir(queriesDir, { recursive: true });
-    vi.spyOn(console, "debug").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    instance = Object.create(Process.prototype) as Process;
+    // oclif sets `debug` as an own property in the constructor; initialize it for testing
+    (instance as any).debug = vi.fn();
   });
 
   afterEach(async () => {
@@ -45,7 +47,6 @@ describe("Process", () => {
 
   describe("run()", () => {
     it("loads data, applies queries, and serializes output", async () => {
-      const instance = Object.create(Process.prototype) as Process;
       const flags = {
         data: dataDir,
         queries: queriesDir,
@@ -56,9 +57,9 @@ describe("Process", () => {
       vi.spyOn(instance, "parse").mockResolvedValue({ flags } as any);
 
       const store = new Store();
-      const loadSpy = vi.spyOn(Process, "loadRdfData").mockResolvedValue(store);
-      const queriesSpy = vi.spyOn(Process, "applyUpdateQueries").mockResolvedValue(undefined);
-      const serializeSpy = vi.spyOn(Process, "serializeRdfData").mockResolvedValue(undefined);
+      const loadSpy = vi.spyOn(instance, "loadRdfData").mockResolvedValue(store);
+      const queriesSpy = vi.spyOn(instance, "applyUpdateQueries").mockResolvedValue(undefined);
+      const serializeSpy = vi.spyOn(instance, "serializeRdfData").mockResolvedValue(undefined);
 
       await instance.run();
 
@@ -72,7 +73,7 @@ describe("Process", () => {
     it("parses supported RDF files into the store", async () => {
       await fsPromises.writeFile(path.join(dataDir, "data.ttl"), validTurtle);
 
-      const store = await Process.loadRdfData(dataDir, "https://base.example/");
+      const store = await instance.loadRdfData(dataDir, "https://base.example/");
 
       expect([...store.match()].length).toBeGreaterThan(0);
     });
@@ -80,7 +81,7 @@ describe("Process", () => {
     it("skips files with unsupported extensions", async () => {
       await fsPromises.writeFile(path.join(dataDir, "notes.txt"), "not rdf");
 
-      const store = await Process.loadRdfData(dataDir, "https://base.example/");
+      const store = await instance.loadRdfData(dataDir, "https://base.example/");
 
       expect([...store.match()].length).toBe(0);
     });
@@ -92,7 +93,7 @@ describe("Process", () => {
 
       const loadSpy = vi.spyOn(Store.prototype, "load").mockImplementation(() => {});
 
-      await Process.loadRdfData(dataDir, "https://base.example/");
+      await instance.loadRdfData(dataDir, "https://base.example/");
 
       expect(loadSpy).toHaveBeenCalledWith(
         validTurtle,
@@ -110,7 +111,7 @@ describe("Process", () => {
         .spyOn(Store.prototype, "load")
         .mockImplementation(function (this: Store) {});
 
-      await Process.loadRdfData(dataDir, "https://base.example/");
+      await instance.loadRdfData(dataDir, "https://base.example/");
 
       expect(loadSpy).toHaveBeenCalledWith(
         validTurtle,
@@ -124,13 +125,12 @@ describe("Process", () => {
     it("handles parse errors gracefully and continues", async () => {
       await fsPromises.writeFile(path.join(dataDir, "broken.ttl"), "not valid turtle @@@ {{{");
       await fsPromises.writeFile(path.join(dataDir, "good.ttl"), validTurtle);
-      const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+      const errorSpy = vi.spyOn(instance, "error").mockImplementation(() => {});
 
-      const store = await Process.loadRdfData(dataDir, "https://base.example/");
+      const store = await instance.loadRdfData(dataDir, "https://base.example/");
 
       expect(errorSpy).toHaveBeenCalledWith(
         expect.stringContaining("Failed to parse"),
-        expect.anything(),
       );
       // The good file should still be loaded
       expect([...store.match()].length).toBeGreaterThan(0);
@@ -143,9 +143,9 @@ describe("Process", () => {
       store.add(quad(namedNode("http://ex.org/s"), namedNode("http://ex.org/p"), literal("o")));
 
       const outputPath = path.join(tempDir, "output.ttl");
-      const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
+      const debugSpy = vi.spyOn(instance, "debug").mockImplementation(() => {});
 
-      await Process.serializeRdfData(outputPath, store);
+      await instance.serializeRdfData(outputPath, store);
 
       expect(debugSpy).toHaveBeenCalledWith(expect.stringContaining("Serializing"));
       const content = await fsPromises.readFile(outputPath, "utf-8");
@@ -206,10 +206,10 @@ describe("Process", () => {
     it("applies SPARQL update queries from supported files", async () => {
       const sparqlContent = 'INSERT { <http://ex.org/s> <http://ex.org/p> "o" } WHERE {}';
       await fsPromises.writeFile(path.join(queriesDir, "update.rq"), sparqlContent);
-      const debugSpy = vi.spyOn(console, "debug").mockImplementation(() => {});
+      const debugSpy = vi.spyOn(instance, "debug").mockImplementation(() => {});
 
       const store = new Store();
-      await Process.applyUpdateQueries(queriesDir, store);
+      await instance.applyUpdateQueries(queriesDir, store);
 
       expect(debugSpy).toHaveBeenCalledWith(expect.stringContaining("Applying"));
       expect([...store.match()].length).toBeGreaterThan(0);
@@ -219,7 +219,7 @@ describe("Process", () => {
       await fsPromises.writeFile(path.join(queriesDir, "notes.txt"), "not a query");
 
       const store = new Store();
-      await Process.applyUpdateQueries(queriesDir, store);
+      await instance.applyUpdateQueries(queriesDir, store);
 
       expect([...store.match()].length).toBe(0);
     });
@@ -228,14 +228,13 @@ describe("Process", () => {
       await fsPromises.writeFile(path.join(queriesDir, "bad.sparql"), "INVALID SPARQL @@@ {{{");
       const goodQuery = 'INSERT { <http://ex.org/s> <http://ex.org/p> "o" } WHERE {}';
       await fsPromises.writeFile(path.join(queriesDir, "good.rq"), goodQuery);
-      const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+      const errorSpy = vi.spyOn(instance, "error").mockImplementation(() => {});
 
       const store = new Store();
-      await Process.applyUpdateQueries(queriesDir, store);
+      await instance.applyUpdateQueries(queriesDir, store);
 
       expect(errorSpy).toHaveBeenCalledWith(
         expect.stringContaining("Failed to apply"),
-        expect.anything(),
       );
       // The good query should still be applied
       expect([...store.match()].length).toBeGreaterThan(0);

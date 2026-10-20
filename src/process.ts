@@ -39,12 +39,12 @@ class Process extends Command {
 
   public async run(): Promise<void> {
     const { flags } = await this.parse(Process);
-    const store = await Process.loadRdfData(flags.data, flags.base);
-    await Process.applyUpdateQueries(flags.queries, store);
-    await Process.serializeRdfData(flags.output, store);
+    const store = await this.loadRdfData(flags.data, flags.base);
+    await this.applyUpdateQueries(flags.queries, store);
+    await this.serializeRdfData(flags.output, store);
   }
 
-  public static async loadRdfData(path: string, baseIri: string): Promise<Store> {
+  public async loadRdfData(path: string, baseIri: string): Promise<Store> {
     const store = new Store();
     for (const fp of await readdir(path, { recursive: true, encoding: "utf-8" })) {
       const fileExtension = extname(fp);
@@ -54,10 +54,10 @@ class Process extends Command {
         try {
           const fileFormat = Process.resolveFileFormat(fullPath);
           const mappedBaseIri = new URL(
-            fp.replace(fileExtension, "").replace(/index$/u, ""),
+            fp.replace(fileExtension, "").replace(/\/index$/u, ""),
             baseIri,
           ).href;
-          console.debug(`Parsing <${fullPathIri}> as <${mappedBaseIri}>`);
+          this.debug(`Parsing <${fullPathIri}> as <${mappedBaseIri}>`);
           const fileContent = await readFile(fullPath, { encoding: "utf-8", flag: "r" });
           store.load(fileContent, {
             format: fileFormat,
@@ -66,14 +66,14 @@ class Process extends Command {
           });
           await Process.inlineReferencedTextFiles(fullPath, store);
         } catch (ex: unknown) {
-          console.error(`Failed to parse <${fullPathIri}>:`, ex);
+          this.error(`Failed to parse <${fullPathIri}>: ${ex}`);
         }
       }
     }
     return store;
   }
 
-  public static async serializeRdfData(path: string, store: Store): Promise<void> {
+  public async serializeRdfData(path: string, store: Store): Promise<void> {
     const fullPath = resolve(path);
     const fullPathIri = pathToFileURL(fullPath);
     const fileFormat = Process.resolveFileFormat(fullPath);
@@ -81,7 +81,7 @@ class Process extends Command {
       format: fileFormat,
       from_graph_name: defaultGraph(),
     });
-    console.debug(`Serializing <${fullPathIri}>`);
+    this.debug(`Serializing <${fullPathIri}>`);
     await writeFile(fullPath, fileContent, { encoding: "utf-8", flag: "w" });
   }
 
@@ -97,18 +97,18 @@ class Process extends Command {
     }
   }
 
-  public static async applyUpdateQueries(path: string, store: Store): Promise<void> {
+  public async applyUpdateQueries(path: string, store: Store): Promise<void> {
     for (const fp of await readdir(path, { recursive: true, encoding: "utf-8" })) {
       const fileExtension = extname(fp);
       if (Process.supportedQueryFileExtensions.has(fileExtension)) {
         const fullPath = resolve(join(path, fp));
         const fullPathIri = pathToFileURL(fullPath);
         try {
-          console.debug(`Applying <${fullPathIri}>`);
+          this.debug(`Applying <${fullPathIri}>`);
           const fileContent = await readFile(fullPath, { encoding: "utf-8", flag: "r" });
           store.update(fileContent);
         } catch (ex: unknown) {
-          console.error(`Failed to apply <${fullPathIri}>:`, ex);
+          this.error(`Failed to apply <${fullPathIri}>: ${ex}`);
         }
       }
     }
