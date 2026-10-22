@@ -16,14 +16,14 @@ describe("pubchem/inline/Grant.eta", () => {
     });
     const html = await renderTemplate(TEMPLATE_PATH, context);
 
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain("R01-23456");
   });
 
   it("falls back to the term value when no grant number exists", async () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term: namedTerm(TERM_VALUE) }));
 
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain(TERM_VALUE);
   });
 
@@ -38,7 +38,7 @@ describe("pubchem/inline/Grant.eta", () => {
     const html = await renderTemplate(TEMPLATE_PATH, context);
 
     expect(html).toContain("<small>");
-    expect(html).toContain(`<a href="${AGENCY_URL}">National Institutes of Health</a>`);
+    expect(html).toContain(`<a rel="external" href="${AGENCY_URL}">National Institutes of Health</a>`);
     expect(html).toContain("</small>");
   });
 

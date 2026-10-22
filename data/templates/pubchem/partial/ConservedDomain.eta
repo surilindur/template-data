@@ -28,7 +28,7 @@ const pubChemUrl = term.value.replace(/.+\/PSSMID(.+)$/, 'https://www.ncbi.nlm.n
     <tr>
       <th>PubChem</th>
       <td>
-        <a href="<%= pubChemUrl %>"><%= pubChemUrl %></a>
+        <a rel="external" href="<%= pubChemUrl %>"><%= pubChemUrl %></a>
       </td>
     </tr>
     <% if (title) { %>

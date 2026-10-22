@@ -20,7 +20,7 @@ const data = (await querySelect(`
 `, [{ term }])).at(0)
 %>
 
-<a href="<%= term.value %>"><%= label?.value ?? term.value %></a>
+<a rel="external" href="<%= term.value %>"><%= label?.value ?? term.value %></a>
 
 <% if (data) { %>
 <small>peak at <%= data.position.value %> m/z (<%= data.annotation.value %>)</small>

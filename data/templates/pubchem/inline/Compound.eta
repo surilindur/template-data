@@ -1,18 +1,16 @@
 <% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/pubchem/Compound.vm
 
-const name = (await querySelect(`
-  PREFIX descriptor: <http://rdf.ncbi.nlm.nih.gov/pubchem/descriptor/>
-  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
-  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+const labelAndIupac = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/vocabulary#>
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
   PREFIX sio: <http://semanticscience.org/resource/>
 
-  SELECT DISTINCT ?name FROM pubchem:compound FROM descriptor:compound WHERE
+  SELECT DISTINCT ?label ?iupac WHERE
   {
-    ?term sio:SIO_000008 ?D .
-    ?D rdf:type sio:CHEMINF_000382 .
-    ?D sio:SIO_000300 ?name .
+    ?term rdfs:label|(sio:SIO_000671/sio:SIO_000300) ?label .
+    OPTIONAL { ?term pubchem:preferred_iupac_name ?iupac }
   }
-`, [{ term }])).at(0)?.name
+`, [{ term }])).at(0)
 
 const structuresExist = await queryAsk(`
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -30,9 +28,13 @@ const structuresExist = await queryAsk(`
 const imageUrl = term.value.replace(/.+\/CID(.+)$/, 'https://idsm.elixir-czech.cz/chemweb/pubchem/compound/svg?id=$1')
 %>
 
-<span>
-  <% if (structuresExist) { %>
-  <object type="image/svg+xml" data="<%= imageUrl %>"></object>
+<% if (structuresExist) { %>
+<object type="image/svg+xml" data="<%= imageUrl %>"></object>
+<% } %>
+
+<span class="flex flex-col gap-1">
+  <a rel="external" href="<%= term.value %>"><%= labelAndIupac?.label?.value ?? term.value %></a>
+  <% if (labelAndIupac?.iupac) { %>
+  <small><%= labelAndIupac.iupac.value %></small>
   <% } %>
-  <a href="<%= term.value %>"><%= name?.value ?? term.value %></a>
 </span>

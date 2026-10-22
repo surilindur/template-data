@@ -16,10 +16,10 @@ const data = (await querySelect(`
 `, [{ term }])).at(0)
 %>
 
-<a href="<%= term.value %>"><%= data?.label?.value ?? term.value %></a>
+<a rel="external" href="<%= term.value %>"><%= data?.label?.value ?? term.value %></a>
 
 <% if (data?.organism) { %>
 <small>
-  <a href="<%= data.organism.value %>"><%= data.organism_name.value %></a>
+  <a rel="external" href="<%= data.organism.value %>"><%= data.organism_name.value %></a>
 </small>
 <% } %>

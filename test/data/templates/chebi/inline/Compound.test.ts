@@ -13,7 +13,7 @@ describe("chebi/inline/Compound.eta", () => {
   it("renders a link with the term value when no name exists and nothing is deprecated", async () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term: namedTerm(TERM_VALUE) }));
 
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain(TERM_VALUE);
     expect(html).not.toContain("<s>");
     expect(html).not.toContain("<object");
@@ -68,12 +68,10 @@ describe("chebi/inline/Compound.eta", () => {
     expect(html).toContain(IMAGE_URL);
   });
 
-  it("renders a complete span with anchor element", async () => {
+  it("renders an anchor element with the term value", async () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term: namedTerm(TERM_VALUE) }));
 
-    expect(html).toContain("<span>");
-    expect(html).toContain("</span>");
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain("</a>");
   });
 

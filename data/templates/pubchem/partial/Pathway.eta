@@ -47,7 +47,7 @@ const componentVisualisations = (await querySelect(`
     <tr>
       <th>Source</th>
       <td>
-        <a href="<%= match.value %>"><%= match.value %></a>
+        <a rel="external" href="<%= match.value %>"><%= match.value %></a>
       </td>
     </tr>
     <% } %>

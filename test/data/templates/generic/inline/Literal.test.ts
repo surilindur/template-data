@@ -24,14 +24,14 @@ describe("generic/inline/Literal.eta", () => {
     });
     const html = await renderTemplate(TEMPLATE_PATH, context);
 
-    expect(html).toContain(`<a href="${DATATYPE_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${DATATYPE_VALUE}">`);
     expect(html).toContain("integer");
   });
 
   it("falls back to the datatype value when no label exists", async () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term }));
 
-    expect(html).toContain(`<a href="${DATATYPE_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${DATATYPE_VALUE}">`);
     expect(html).toContain(DATATYPE_VALUE);
   });
 

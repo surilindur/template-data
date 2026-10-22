@@ -10,23 +10,21 @@ const COMPOUND_URI = "http://rdf.ncbi.nlm.nih.gov/pubchem/compound/CID67890";
 const IMAGE_URL = "https://idsm.elixir-czech.cz/chemweb/pubchem/compound/svg?id=67890";
 
 describe("pubchem/inline/Substance.eta", () => {
-  it("renders a span with an anchor element and the label when available", async () => {
+  it("renders an anchor element and the label when available", async () => {
     const context = buildContext({
       term: namedTerm(TERM_VALUE),
       selectRows: [[{ label: literalCell("A substance") }]],
     });
     const html = await renderTemplate(TEMPLATE_PATH, context);
 
-    expect(html).toContain("<span>");
-    expect(html).toContain("</span>");
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain("A substance");
   });
 
   it("falls back to the term value when no label exists", async () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term: namedTerm(TERM_VALUE) }));
 
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain(TERM_VALUE);
   });
 

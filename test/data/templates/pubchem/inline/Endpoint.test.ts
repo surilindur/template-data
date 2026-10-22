@@ -18,7 +18,7 @@ describe("pubchem/inline/Endpoint.eta", () => {
     });
     const html = await renderTemplate(TEMPLATE_PATH, context);
 
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain("IC50: 12 µM");
   });
 
@@ -51,6 +51,6 @@ describe("pubchem/inline/Endpoint.eta", () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term: namedTerm(TERM_VALUE) }));
 
     // `${''}${''}undefined`.trim() → 'undefined' — name built from undefined measurement.value
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
   });
 });

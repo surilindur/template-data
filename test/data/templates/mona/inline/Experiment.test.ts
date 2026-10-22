@@ -9,12 +9,10 @@ const TERM_VALUE = "https://idsm.elixir-czech.cz/rdf/mona/12345_EXP";
 const IMAGE_URL = "https://idsm.elixir-czech.cz/chemweb/mona/compound/svg?id=12345";
 
 describe("mona/inline/Experiment.eta", () => {
-  it("renders a span with an anchor element", async () => {
+  it("renders an anchor element", async () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term: namedTerm(TERM_VALUE) }));
 
-    expect(html).toContain("<span>");
-    expect(html).toContain("</span>");
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
   });
 
   it("displays the name from querySelect when available", async () => {

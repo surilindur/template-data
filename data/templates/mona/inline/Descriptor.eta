@@ -28,4 +28,4 @@ const data = (await querySelect(`
 const label = `${data?.value?.value ?? ''} ${data?.unit?.value ?? ''}`.trim()
 %>
 
-<a href="<%= term.value %>"><%= label ?? term.value %></a>
+<a rel="external" href="<%= term.value %>"><%= label ?? term.value %></a>

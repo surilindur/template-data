@@ -47,7 +47,7 @@ const emailAddress = (await querySelect(`
       <th>Email</th>
       <td>
         <% if (emailAddress) { %>
-        <a href="<%= emailAddress %>"><%= emailAddress.replace(/^mailto:(.+)$/, '$1') %></a>
+        <a rel="external" href="<%= emailAddress %>"><%= emailAddress.replace(/^mailto:(.+)$/, '$1') %></a>
         <% } %>
       </td>
     </tr>

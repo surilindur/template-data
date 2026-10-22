@@ -19,4 +19,4 @@ const label = data ?
   term.value
 %>
 
-<a href="<%= term.value %>"><%= label %></a>
+<a rel="external" href="<%= term.value %>"><%= label %></a>

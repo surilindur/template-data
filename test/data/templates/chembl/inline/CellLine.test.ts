@@ -15,14 +15,14 @@ describe("chembl/inline/CellLine.eta", () => {
     });
     const html = await renderTemplate(TEMPLATE_PATH, context);
 
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain("HeLa cell line");
   });
 
   it("falls back to the term value when no description exists", async () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term: namedTerm(TERM_VALUE) }));
 
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain(TERM_VALUE);
   });
 });

@@ -11,7 +11,5 @@ const label = (await querySelect(`
 const imageUrl = term.value.replace(/.+\/DB([0-9]+)$/, 'https://idsm.elixir-czech.cz/chemweb/drugbank/compound/svg?id=$1')
 %>
 
-<span>
-  <object type="image/svg+xml" data="<%= imageUrl %>"></object>
-  <a href="<%= term.value %>"><%= label?.value ?? term.value %></a>
-</span>
+<object type="image/svg+xml" data="<%= imageUrl %>"></object>
+<a rel="external" href="<%= term.value %>"><%= label?.value ?? term.value %></a>

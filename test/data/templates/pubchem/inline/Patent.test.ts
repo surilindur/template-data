@@ -20,7 +20,7 @@ describe("pubchem/inline/Patent.eta", () => {
     });
     const html = await renderTemplate(TEMPLATE_PATH, context);
 
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain("A novel compound");
     expect(html).toContain("<small>Patent US1234567 (2023)</small>");
   });
@@ -39,7 +39,7 @@ describe("pubchem/inline/Patent.eta", () => {
   it("falls back to the term value when no title or data exists", async () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term: namedTerm(TERM_VALUE) }));
 
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain(TERM_VALUE);
   });
 });

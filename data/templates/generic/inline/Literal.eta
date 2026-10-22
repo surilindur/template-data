@@ -12,5 +12,5 @@ const datatypeLabel = (await querySelect(`
 <span><%= term.value %></span>
 
 <small>
-  <a href="<%= term.datatype.value %>"><%= datatypeLabel?.value ?? term.datatype.value %></a>
+  <a rel="external" href="<%= term.datatype.value %>"><%= datatypeLabel?.value ?? term.datatype.value %></a>
 </small>

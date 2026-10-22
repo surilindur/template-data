@@ -9,12 +9,10 @@ const TERM_VALUE = "http://rdf.ncbi.nlm.nih.gov/pubchem/compound/CID12345";
 const IMAGE_URL = "https://idsm.elixir-czech.cz/chemweb/pubchem/compound/svg?id=12345";
 
 describe("pubchem/inline/Compound.eta", () => {
-  it("renders a span with an anchor element", async () => {
+  it("renders an anchor element", async () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term: namedTerm(TERM_VALUE) }));
 
-    expect(html).toContain("<span>");
-    expect(html).toContain("</span>");
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
   });
 
   it("displays the name from querySelect when available", async () => {

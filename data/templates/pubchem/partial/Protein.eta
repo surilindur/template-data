@@ -40,7 +40,7 @@ const pubChemUrl = term.value.replace(/.+\/ACC(.+)$/, 'https://www.ncbi.nlm.nih.
   <tr>
     <th>PubChem</th>
     <td>
-      <a href="<%= pubChemUrl %>"><%= pubChemUrl %></a>
+      <a rel="external" href="<%= pubChemUrl %>"><%= pubChemUrl %></a>
     </td>
   </tr>
   <% if (labelVisualisations.length > 0) { %>

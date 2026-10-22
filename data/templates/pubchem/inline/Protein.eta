@@ -21,10 +21,10 @@ const organism = (await querySelect(`
 `, [{ term }])).at(0)
 %>
 
-<a href="<%= term.value %>"><%= label?.value ?? term.value %></a>
+<a rel="external" href="<%= term.value %>"><%= label?.value ?? term.value %></a>
 
 <% if (organism) { %>
 <small>
-  <a href="<%= organism.url.value %>"><%= organism.label.value %></a>
+  <a rel="external" href="<%= organism.url.value %>"><%= organism.label.value %></a>
 </small>
 <% } %>

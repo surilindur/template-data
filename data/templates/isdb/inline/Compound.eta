@@ -7,4 +7,4 @@ const title = term.value.replace(regex, '$1')
 
 <img loading='lazy' data-source="<%= imageUrl %>">
 
-<a href="<%= term.value %>"><%= title %></a>
+<a rel="external" href="<%= term.value %>"><%= title %></a>

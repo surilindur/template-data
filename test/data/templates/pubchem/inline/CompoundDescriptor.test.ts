@@ -15,7 +15,7 @@ describe("pubchem/inline/CompoundDescriptor.eta", () => {
     });
     const html = await renderTemplate(TEMPLATE_PATH, context);
 
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain("350 g/mol");
   });
 
@@ -34,6 +34,6 @@ describe("pubchem/inline/CompoundDescriptor.eta", () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term: namedTerm(TERM_VALUE) }));
 
     // `${''} ${''}`.trim() → '' — the `?? term.value` never triggers since '' is not nullish
-    expect(html).toContain(`<a href="${TERM_VALUE}"></a>`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}"></a>`);
   });
 });

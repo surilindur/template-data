@@ -34,17 +34,15 @@ const structuresExist = deprecated ? false : await queryAsk(`
 const imageUrl = term.value.replace(/.+\/obo\/CHEBI_([0-9]+)$/, 'https://idsm.elixir-czech.cz/chemweb/chebi/compound/svg?id=$1')
 %>
 
-<span>
-  <% if (structuresExist) { %>
-  <object type="image/svg+xml" data="<%= imageUrl %>"></object>
-  <% } %>
-  <a href="<%= term.value %>">
-    <% if (deprecated) { %>
-    <s>
-      <% } %>
-      <%= name?.value ?? term.value %>
-      <% if (deprecated) { %>
-    </s>
+<% if (structuresExist) { %>
+<object type="image/svg+xml" data="<%= imageUrl %>"></object>
+<% } %>
+<a rel="external" href="<%= term.value %>">
+  <% if (deprecated) { %>
+  <s>
     <% } %>
-  </a>
-</span>
+    <%= name?.value ?? term.value %>
+    <% if (deprecated) { %>
+  </s>
+  <% } %>
+</a>

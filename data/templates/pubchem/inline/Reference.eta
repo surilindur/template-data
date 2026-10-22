@@ -23,7 +23,7 @@ if (data) {
 }
 %>
 
-<a href="<%= term.value %>"><%= label.value %></a>
+<a rel="external" href="<%= term.value %>"><%= label.value %></a>
 
 <% if (publication) { %>
 <small><%= publication %></small>

@@ -26,9 +26,7 @@ const structuresExist = await queryAsk(`
 const imageUrl = term.value.replace(/.+\/Q([0-9]+).*$/, 'https://idsm.elixir-czech.cz/chemweb/wikidata/compound/svg?id=$1')
 %>
 
-<span>
-  <% if (structuresExist) { %>
-  <object type="image/svg+xml" data="<%= imageUrl %>"></object>
-  <% } %>
-  <a href="<%= term.value %>"><%= label?.value ?? term.value %></a>
-</span>
+<% if (structuresExist) { %>
+<object type="image/svg+xml" data="<%= imageUrl %>"></object>
+<% } %>
+<a rel="external" href="<%= term.value %>"><%= label?.value ?? term.value %></a>

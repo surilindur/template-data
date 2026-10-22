@@ -16,14 +16,14 @@ describe("pubchem/inline/Protein.eta", () => {
     });
     const html = await renderTemplate(TEMPLATE_PATH, context);
 
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain("Hemoglobin subunit alpha");
   });
 
   it("falls back to the term value when no label exists", async () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term: namedTerm(TERM_VALUE) }));
 
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain(TERM_VALUE);
   });
 
@@ -35,7 +35,7 @@ describe("pubchem/inline/Protein.eta", () => {
     const html = await renderTemplate(TEMPLATE_PATH, context);
 
     expect(html).toContain("<small>");
-    expect(html).toContain(`<a href="${ORGANISM_URL}">Homo sapiens</a>`);
+    expect(html).toContain(`<a rel="external" href="${ORGANISM_URL}">Homo sapiens</a>`);
     expect(html).toContain("</small>");
   });
 

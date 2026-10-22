@@ -9,12 +9,10 @@ const TERM_VALUE = "http://www.drugbank.ca/metabolites/DB12345";
 const IMAGE_URL = "https://idsm.elixir-czech.cz/chemweb/drugbank/compound/svg?id=12345";
 
 describe("drugbank/inline/Compound.eta", () => {
-  it("renders a span with an anchor element and an SVG object", async () => {
+  it("renders an anchor element and an SVG object", async () => {
     const html = await renderTemplate(TEMPLATE_PATH, buildContext({ term: namedTerm(TERM_VALUE) }));
 
-    expect(html).toContain("<span>");
-    expect(html).toContain("</span>");
-    expect(html).toContain(`<a href="${TERM_VALUE}">`);
+    expect(html).toContain(`<a rel="external" href="${TERM_VALUE}">`);
     expect(html).toContain(`<object type="image/svg+xml" data="${IMAGE_URL}"></object>`);
   });
 

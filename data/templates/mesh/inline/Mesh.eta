@@ -24,10 +24,10 @@ const typeData = (await querySelect(`
 `, [{ term }])).at(0)
 %>
 
-<a href="<%= term.value %>"><%= label?.value ?? term.value %></a>
+<a rel="external" href="<%= term.value %>"><%= label?.value ?? term.value %></a>
 
 <% if (typeData) { %>
 <small>
-  <a href="<%= typeData.type.value %>"><%= typeData.label.value %></a>
+  <a rel="external" href="<%= typeData.type.value %>"><%= typeData.label.value %></a>
 </small>
 <% } %>

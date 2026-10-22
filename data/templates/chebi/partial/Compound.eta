@@ -82,7 +82,7 @@ const imageUrl = term.value.replace(regex, 'https://idsm.elixir-czech.cz/chemweb
 %>
 
 <h1>
-  <a href="<%= term.value %>"><%= name?.value ?? term.value %></a>
+  <a rel="external" href="<%= term.value %>"><%= name?.value ?? term.value %></a>
   <small>
     [<a rel="external" href="<%= chebiUrl %>">ChEBI</a>]
   </small>

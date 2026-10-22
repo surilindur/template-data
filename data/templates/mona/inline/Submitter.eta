@@ -17,4 +17,4 @@ const name = (await querySelect(`
 `, [{ term }])).at(0)?.name
 %>
 
-<a href="<%= term.value %>"><%= name?.value ?? term.value %></a>
+<a rel="external" href="<%= term.value %>"><%= name?.value ?? term.value %></a>

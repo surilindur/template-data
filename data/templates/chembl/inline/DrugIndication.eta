@@ -11,4 +11,4 @@ const mesh = (await querySelect(`
 `, [{ term }])).at(0)?.mesh
 %>
 
-<a href="<%= term.value %>"><%= mesh?.value ?? term.value %></a>
+<a rel="external" href="<%= term.value %>"><%= mesh?.value ?? term.value %></a>

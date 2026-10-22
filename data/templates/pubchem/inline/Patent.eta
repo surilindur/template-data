@@ -31,7 +31,7 @@ if (data) {
 }
 %>
 
-<a href="<%= term.value %>"><%= title?.value ?? term.value %></a>
+<a rel="external" href="<%= term.value %>"><%= title?.value ?? term.value %></a>
 
 <% if (details) { %>
 <small><%= details %></small>

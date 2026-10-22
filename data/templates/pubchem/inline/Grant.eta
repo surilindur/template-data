@@ -24,10 +24,10 @@ const agency = (await querySelect(`
 `, [{ term }])).at(0)
 %>
 
-<a href="<%= term.value %>"><%= number?.value ?? term.value %></a>
+<a rel="external" href="<%= term.value %>"><%= number?.value ?? term.value %></a>
 
 <% if (agency) { %>
 <small>
-  <a href="<%= agency.uri.value %>"><%= agency.name.value %></a>
+  <a rel="external" href="<%= agency.uri.value %>"><%= agency.name.value %></a>
 </small>
 <% } %>

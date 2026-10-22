@@ -57,7 +57,7 @@ const pubChemUrl = term.value.replace(/.+\/AID(.+)$/, 'https://pubchem.ncbi.nlm.
     <tr>
       <th>PubChem</th>
       <td>
-        <a href="<%= pubChemUrl %>"><%= pubChemUrl %></a>
+        <a rel="external" href="<%= pubChemUrl %>"><%= pubChemUrl %></a>
       </td>
     </tr>
     <% if (title) { %>
