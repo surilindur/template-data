@@ -5,6 +5,5 @@
     schema:description "Collection of partial templates for visualising entities from the ChEMBL dataset." .
 
 <#substance> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "partial" ;
     schema:pattern "/CHEMBL(.+)$" ;
     schema:text <file://./partial/Substance.eta> .

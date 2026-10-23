@@ -4,9 +4,9 @@ PREFIX schema: <https://schema.org/>
 
 INSERT
 {
-    ?template schema:codeSampleType "inline" .
     ?template schema:programmingLanguage "EJS" .
     ?template schema:runtimePlatform "ES6" .
+    ?template schema:codeSampleType "template" .
     ?template schema:targetProduct <https://idsm.elixir-czech.cz/sparql> .
 }
 WHERE

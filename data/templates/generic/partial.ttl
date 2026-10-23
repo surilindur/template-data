@@ -6,13 +6,11 @@
     schema:target <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
 
 <#properties> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "partial" ;
     schema:pattern "^[a-z]+:" ;
     schema:text <file://./partial/Properties.eta> ;
     schema:position 0 .
 
 <#types> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "partial" ;
     schema:pattern "^[a-z]+:" ;
     schema:text <file://./partial/Types.eta> ;
     schema:position 5 .

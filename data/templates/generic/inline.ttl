@@ -6,13 +6,11 @@
     schema:target <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
 
 <#literal> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "inline" ;
     schema:pattern "^(?![a-z]+:)" ;
     schema:text <file://./inline/Literal.eta> ;
     schema:position 0 .
 
 <#namednode> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "inline" ;
     schema:pattern "^[a-z]+:" ;
     schema:text <file://./inline/NamedNode.eta> ;
     schema:position 0 .

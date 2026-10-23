@@ -6,6 +6,5 @@
     schema:target <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
 
 <#mesh> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "inline" ;
     schema:pattern "/mesh/" ;
     schema:text <file://./inline/Mesh.eta> .

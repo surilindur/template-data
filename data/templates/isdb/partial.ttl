@@ -6,16 +6,13 @@
     schema:target <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
 
 <#compound> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "partial" ;
     schema:pattern "/isdb/.+_CMPD$" ;
     schema:text <file://./partial/Compound.eta> .
 
 <#experiment> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "partial" ;
     schema:pattern "/isdb/.+_EXP$" ;
     schema:text <file://./partial/Experiment.eta> .
 
 <#spectrum> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "partial" ;
     schema:pattern "/isdb/.+_MS$" ;
     schema:text <file://./partial/Spectrum.eta> .

@@ -6,6 +6,5 @@
     schema:target <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
 
 <#compound> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "partial" ;
     schema:pattern "/CHEBI_.+$" ;
     schema:text <file://./partial/Compound.eta> .

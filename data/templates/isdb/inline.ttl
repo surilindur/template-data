@@ -6,16 +6,13 @@
     schema:target <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
 
 <#compound> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "inline" ;
     schema:pattern "/isdb/.+_CMPD$" ;
     schema:text <file://./inline/Compound.eta> .
 
 <#descriptor> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "inline" ;
     schema:pattern "/isdb/.+_DESC$" ;
     schema:text <file://./inline/Descriptor.eta> .
 
 <#typeddescriptor> a schema:SoftwareSourceCode ;
-    schema:codeSampleType "inline" ;
     schema:pattern "/isdb/.+_TD$" ;
     schema:text <file://./inline/TypedDescriptor.eta> .
