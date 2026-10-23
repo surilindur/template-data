@@ -21,8 +21,8 @@
           "*.eta": "html"
         },
         "emmet.includeLanguages": {
-          "eta": "html",
-          "ejs": "html"
+          "ejs": "html",
+          "eta": "html"
         }
       }
     }
