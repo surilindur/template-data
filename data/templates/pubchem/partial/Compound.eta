@@ -104,12 +104,14 @@ const imageUrl = term.value.replace(regex, 'https://idsm.elixir-czech.cz/chemweb
     </tr>
     <% } %>
     <% if (synonymVisualisations.length > 0) { %>
-    <th>Synonyms</th>
-    <td>
-      <% for (const visualisation of synonymVisualisations) { %>
-      <%- await visualisation %>
-      <% } %>
-    </td>
+    <tr>
+      <th>Synonyms</th>
+      <td>
+        <% for (const visualisation of synonymVisualisations) { %>
+        <%- await visualisation %>
+        <% } %>
+      </td>
+    </tr>
     <% } %>
   </tbody>
 </table>

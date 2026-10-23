@@ -39,7 +39,7 @@ const measurement = (await querySelect(`
   }
 `, [{ term }])).at(0)
 
-const name = `${measurement?.label?.value ?? ''}${measurement?.operator?.value ?? ''}${measurement?.value?.value}`.trim()
+const name = `${measurement?.label?.value ?? ''}${measurement?.operator?.value ?? ''}${measurement?.value?.value ?? ''}`.trim()
 %>
 
 <a rel="external" href="<%= term.value %>"><%= name %></a>

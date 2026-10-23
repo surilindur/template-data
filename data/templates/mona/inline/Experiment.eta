@@ -1,6 +1,10 @@
 <% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/mona/Experiment.vm
 
 const name = (await querySelect(`
+  PREFIX mona: <https://idsm.elixir-czech.cz/rdf/mona/>
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX sio: <http://semanticscience.org/resource/>
+
   SELECT DISTINCT ?name FROM mona: WHERE
   {
     ?term sio:SIO_000230 / sio:SIO_000008 ?D .

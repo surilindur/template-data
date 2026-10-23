@@ -6,7 +6,7 @@ const description = (await querySelect(`
 
   SELECT DISTINCT ?description FROM ebi:chembl WHERE
   {
-    ?term dcterms:description ?description
+    ?term dcterms:description ?description .
   }
 `, [{ term }])).at(0)?.description
 %>

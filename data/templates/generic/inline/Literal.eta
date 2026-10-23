@@ -1,16 +1,21 @@
 <% // Generic template for literals
 
-const datatypeLabel = (await querySelect(`
+let datatypeLabel
+if (term.datatype) {
+  datatypeLabel = (await querySelect(`
   PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
   SELECT DISTINCT ?label WHERE {
     ?term rdfs:label ?label .
   }
 `, [{ term: term.datatype }])).at(0)?.label
+}
 %>
 
 <span><%= term.value %></span>
 
+<% if (term.datatype) { %>
 <small>
   <a rel="external" href="<%= term.datatype.value %>"><%= datatypeLabel?.value ?? term.datatype.value %></a>
 </small>
+<% } %>
