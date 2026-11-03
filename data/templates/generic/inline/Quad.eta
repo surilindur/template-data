@@ -1,0 +1,7 @@
+<% // Generic template for triple terms %>
+
+<span class="triple-term">
+  <span><%~ await visialiseTerm(term.subject) %></span>
+  <span><%~ await visialiseTerm(term.predicate) %></span>
+  <span><%~ await visialiseTerm(term.object) %></span>
+</span>
