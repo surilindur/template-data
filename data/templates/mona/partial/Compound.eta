@@ -59,7 +59,7 @@ const imageUrl = term.value.replace(/.+\/(.+)_CMPD$/, 'https://idsm.elixir-czech
       <th>Names</th>
       <td>
         <% for (const visualisation of nameVisualisations) { %>
-        <%- await visualisation %>
+        <%~ await visualisation %>
         <% } %>
       </td>
     </tr>

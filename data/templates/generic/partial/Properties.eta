@@ -24,12 +24,12 @@ const visualisationPromises = properties.map(p => ({
     <tr>
       <th>
         <div class="term">
-          <%- await key %>
+          <%~ await key %>
         </div>
       </th>
       <td>
         <div class="term">
-          <%- await value %>
+          <%~ await value %>
         </div>
       </td>
     </tr>

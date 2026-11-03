@@ -49,7 +49,7 @@ const pubChemUrl = term.value.replace(/.+\/ACC(.+)$/, 'https://www.ncbi.nlm.nih.
     <td>
       <div class="term">
         <% for (const visualisation of labelVisualisations) { %>
-        <%- await visualisation %>
+        <%~ await visualisation %>
         <% } %>
       </div>
     </td>
@@ -61,7 +61,7 @@ const pubChemUrl = term.value.replace(/.+\/ACC(.+)$/, 'https://www.ncbi.nlm.nih.
     <td>
       <div class="term">
         <% for (const visualisation of organismVisualisations) { %>
-        <%- await visualisation %>
+        <%~ await visualisation %>
         <% } %>
       </div>
     </td>
@@ -73,7 +73,7 @@ const pubChemUrl = term.value.replace(/.+\/ACC(.+)$/, 'https://www.ncbi.nlm.nih.
     <td>
       <div class="term">
         <% for (const visualisation of pathwayVisualisations) { %>
-        <%- await visualisation %>
+        <%~ await visualisation %>
         <% } %>
       </div>
     </td>

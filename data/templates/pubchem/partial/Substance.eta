@@ -92,7 +92,7 @@ const imageUrl = compound?.value.replace(regex, 'https://idsm.elixir-czech.cz/ch
     <% if (compound) { %>
     <tr>
       <th>Compound</th>
-      <td><%- await visualiseTerm(compound) %></td>
+      <td><%~ await visualiseTerm(compound) %></td>
     </tr>
     <% } %>
     <% if (structuresExist) { %>
@@ -108,7 +108,7 @@ const imageUrl = compound?.value.replace(regex, 'https://idsm.elixir-czech.cz/ch
       <th>Synonyms</th>
       <td>
         <% for (const visualisation of synonymVisualisations) { %>
-        <%- await visualisation %>
+        <%~ await visualisation %>
         <% } %>
       </td>
     </tr>
@@ -124,7 +124,7 @@ const imageUrl = compound?.value.replace(regex, 'https://idsm.elixir-czech.cz/ch
     <% for (const descriptor of descriptorVisualisations) { %>
     <tr>
       <th><%= descriptor.title %></th>
-      <td><%- await descriptor.value %></td>
+      <td><%~ await descriptor.value %></td>
     </tr>
     <% } %>
   </tbody>

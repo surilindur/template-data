@@ -113,7 +113,7 @@ const spectrumUrl = term.value.replace(regex, 'https://idsm.elixir-czech.cz/chem
       <th>Names</th>
       <td>
         <% for (const visualisation of nameVisualisations) { %>
-        <%- await visualisation %>
+        <%~ await visualisation %>
         <% } %>
       </td>
     </tr>
@@ -135,7 +135,7 @@ const spectrumUrl = term.value.replace(regex, 'https://idsm.elixir-czech.cz/chem
       <th>Tags</th>
       <td>
         <% for (const visualisation of tagVisualisations) { %>
-        <%- await visualisation %>
+        <%~ await visualisation %>
         <% } %>
       </td>
     </tr>

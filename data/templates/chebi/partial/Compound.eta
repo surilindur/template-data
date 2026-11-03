@@ -115,7 +115,7 @@ const imageUrl = term.value.replace(regex, 'https://idsm.elixir-czech.cz/chemweb
     <% for (const descriptor of descriptorVisualisations) { %>
     <tr>
       <th><%= descriptor.title %></th>
-      <td><%- await descriptor.value %></td>
+      <td><%~ await descriptor.value %></td>
     </tr>
     <% } %>
   </tbody>

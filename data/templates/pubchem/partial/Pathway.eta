@@ -56,7 +56,7 @@ const componentVisualisations = (await querySelect(`
       <th>Title</th>
       <td>
         <div class="term">
-          <%- await visualiseTerm(title) %>
+          <%~ await visualiseTerm(title) %>
         </div>
       </td>
     </tr>
@@ -67,7 +67,7 @@ const componentVisualisations = (await querySelect(`
       <td>
         <div class="term">
           <% for (const visualisation of organismVisualisations) { %>
-          <%- await visualisation %>
+          <%~ await visualisation %>
           <% } %>
         </div>
       </td>
@@ -79,7 +79,7 @@ const componentVisualisations = (await querySelect(`
       <td>
         <div class="term">
           <% for (const visualisation of componentVisualisations) { %>
-          <%- await visualisation %>
+          <%~ await visualisation %>
           <% } %>
         </div>
       </td>

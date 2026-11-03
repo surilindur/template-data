@@ -67,19 +67,19 @@ const pubChemUrl = term.value.replace(/.+\/GID(.+)$/, 'https://www.ncbi.nlm.nih.
     <% if (title) { %>
     <tr>
       <th>Title</th>
-      <td><%- await visualiseTerm(title) %></td>
+      <td><%~ await visualiseTerm(title) %></td>
     </tr>
     <% } %>
     <% if (symbol) { %>
     <tr>
       <th>Symbol</th>
-      <td><%- await visualiseTerm(symbol) %></td>
+      <td><%~ await visualiseTerm(symbol) %></td>
     </tr>
     <% } %>
     <% if (organism) { %>
     <tr>
       <th>Organism</th>
-      <td><%- await visualiseTerm(organism) %></td>
+      <td><%~ await visualiseTerm(organism) %></td>
     </tr>
     <% } %>
     <% if (alternativeTitleVisualisations.length > 0) { %>
@@ -87,7 +87,7 @@ const pubChemUrl = term.value.replace(/.+\/GID(.+)$/, 'https://www.ncbi.nlm.nih.
       <th>Alternative titles</th>
       <td>
         <% for (const visualisation of alternativeTitleVisualisations) { %>
-        <%- await visualisation %>
+        <%~ await visualisation %>
         <% } %>
       </td>
     </tr>
@@ -97,7 +97,7 @@ const pubChemUrl = term.value.replace(/.+\/GID(.+)$/, 'https://www.ncbi.nlm.nih.
       <th>Pathways</th>
       <td>
         <% for (const visualisation of pathwayVisualisations) { %>
-        <%- await visualisation %>
+        <%~ await visualisation %>
         <% } %>
       </td>
     </tr>

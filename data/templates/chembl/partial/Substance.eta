@@ -86,7 +86,7 @@ const imageUrl = term.value.replace(regex, 'https://idsm.elixir-czech.cz/chemweb
     <% if (name) { %>
     <tr>
       <th>Name</th>
-      <td><%- await visualiseTerm(name) %></td>
+      <td><%~ await visualiseTerm(name) %></td>
     </tr>
     <% } %>
     <% if (structuresExist) { %>
@@ -102,7 +102,7 @@ const imageUrl = term.value.replace(regex, 'https://idsm.elixir-czech.cz/chemweb
       <th>Synonyms</th>
       <td>
         <% for (const visualisation of synonymVisualisations) { %>
-        <%- await visualisation %>
+        <%~ await visualisation %>
         <% } %>
       </td>
     </tr>
@@ -117,7 +117,7 @@ const imageUrl = term.value.replace(regex, 'https://idsm.elixir-czech.cz/chemweb
     <% for (const descriptor of descriptorVisualisations) { %>
     <tr>
       <th><%= descriptor.title %></th>
-      <td><%- await descriptor.value %></td>
+      <td><%~ await descriptor.value %></td>
     </tr>
     <% } %>
   </tbody>

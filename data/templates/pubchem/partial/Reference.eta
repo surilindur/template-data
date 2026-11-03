@@ -26,7 +26,7 @@ const citationVisualisations = (await querySelect(`
     <% if (title) { %>
     <tr>
       <th>Title</th>
-      <td><%- await visualiseTerm(title) %></td>
+      <td><%~ await visualiseTerm(title) %></td>
     </tr>
     <% } %>
     <% if (citationVisualisations.length > 0) { %>
@@ -34,7 +34,7 @@ const citationVisualisations = (await querySelect(`
       <th>Citations</th>
       <td>
         <% for (const visualisation of citationVisualisations) { %>
-        <%- await visualisation %>
+        <%~ await visualisation %>
         <% } %>
       </td>
     </tr>

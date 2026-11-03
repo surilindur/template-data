@@ -38,7 +38,7 @@ const spectrumUrl = term.value.replace(/.+\/(.+)_MS$/, 'https://idsm.elixir-czec
       <th>Splash</th>
       <td>
         <% for (const visualisation of splashVisualisations) { %>
-        <%- await visualisation %>
+        <%~ await visualisation %>
         <% } %>
       </td>
     </tr>

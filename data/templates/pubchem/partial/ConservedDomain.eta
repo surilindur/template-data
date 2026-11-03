@@ -34,13 +34,13 @@ const pubChemUrl = term.value.replace(/.+\/PSSMID(.+)$/, 'https://www.ncbi.nlm.n
     <% if (title) { %>
     <tr>
       <th>Title</th>
-      <td><%- await visualiseTerm(title) %></td>
+      <td><%~ await visualiseTerm(title) %></td>
     </tr>
     <% } %>
     <% if (abstract) { %>
     <tr>
       <th>Abstract</th>
-      <td><%- await visualiseTerm(abstract) %></td>
+      <td><%~ await visualiseTerm(abstract) %></td>
     </tr>
     <% } %>
   </tbody>
