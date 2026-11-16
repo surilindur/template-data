@@ -11,7 +11,7 @@ const label = (await querySelect(`
     ?term rdf:type ?type .
     ?type rdfs:label ?label .
   }
-`, [{ term }])).at(0)?.label
+`, [{ term }]))?.label
 
 const typeData = (await querySelect(`
   PREFIX dataset: <http://bioinfo.iocb.cz/dataset/>
@@ -24,7 +24,7 @@ const typeData = (await querySelect(`
     ?term rdf:type ?type .
     ?type rdfs:label ?label .
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 %>
 
 <a rel="external" href="<%= term.value %>"><%= label?.value ?? term.value %></a>

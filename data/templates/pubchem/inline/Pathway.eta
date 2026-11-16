@@ -8,7 +8,7 @@ const title = (await querySelect(`
   {
     ?term dcterms:title ?title .
   }
-`, [{ term }])).at(0)?.title
+`, [{ term }]))?.title
 
 const organism = (await querySelect(`
   PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
@@ -20,7 +20,7 @@ const organism = (await querySelect(`
     ?term up:organism ?url .
     ?url skos:prefLabel ?label .
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 %>
 
 <a rel="external" href="<%= term.value %>"><%= title?.value ?? term.value %></a>

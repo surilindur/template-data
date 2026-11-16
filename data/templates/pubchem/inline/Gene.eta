@@ -9,7 +9,7 @@ const label = (await querySelect(`
   {
     ?term (skos:prefLabel|sio:SIO_000300) ?label .
   }
-`, [{ term }])).at(0)?.label
+`, [{ term }]))?.label
 
 const symbol = (await querySelect(`
   PREFIX bao: <http://www.bioassayontology.org/bao#>
@@ -22,7 +22,7 @@ const symbol = (await querySelect(`
     ?term bao:BAO_0002870 ?uri .
     ?uri (skos:prefLabel|sio:SIO_000300) ?label .
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 
 const organism = (await querySelect(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
@@ -34,7 +34,7 @@ const organism = (await querySelect(`
     ?term up:organism ?uri .
     ?uri skos:prefLabel ?label .
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 
 const name = [ symbol?.label?.value ?? '', label?.value ?? term.value ].join(' ').trim()
 %>

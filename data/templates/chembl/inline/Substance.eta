@@ -9,7 +9,7 @@ const name = (await querySelect(`
     ?term rdfs:label ?name .
     FILTER(!STRSTARTS(?name, "CHEMBL"))
   }
-`, [{ term }])).at(0)?.name
+`, [{ term }]))?.name
 
 const structuresExist = await queryAsk(`
   PREFIX ebi: <http://rdf.ebi.ac.uk/dataset/>

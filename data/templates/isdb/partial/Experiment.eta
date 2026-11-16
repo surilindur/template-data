@@ -1,6 +1,6 @@
 <% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/isdb/Experiment.vm
 
-const parameters = await querySelect(`
+const parameters = await querySelectAll(`
   PREFIX isdb: <https://idsm.elixir-czech.cz/rdf/isdb/>
   PREFIX obo: <http://purl.obolibrary.org/obo/>
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -53,7 +53,7 @@ const parameters = await querySelect(`
   }
 `, [{ term }])
 
-const tagVisualisations = (await querySelect(`
+const tagVisualisations = (await querySelectAll(`
   PREFIX isdb: <https://idsm.elixir-czech.cz/rdf/isdb/>
   PREFIX sio: <http://semanticscience.org/resource/>
 

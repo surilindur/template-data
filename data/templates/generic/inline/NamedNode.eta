@@ -6,7 +6,7 @@ const label = (await querySelect(`
   SELECT DISTINCT ?label WHERE {
     ?term rdfs:label ?label .
   }
-`, [{ term }])).at(0)?.label
+`, [{ term }]))?.label
 %>
 
 <a rel="external" href="<%= term.value %>"><%= label?.value ?? term.value %></a>

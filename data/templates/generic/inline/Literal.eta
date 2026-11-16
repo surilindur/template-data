@@ -8,7 +8,7 @@ if (term.datatype) {
   SELECT DISTINCT ?label WHERE {
     ?term rdfs:label ?label .
   }
-`, [{ term: term.datatype }])).at(0)?.label
+`, [{ term: term.datatype }]))?.label
 }
 %>
 

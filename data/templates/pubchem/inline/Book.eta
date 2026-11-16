@@ -12,7 +12,7 @@ const data = (await querySelect(`
       ?term dcterms:publisher ?publisher .
     }
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 
 const label = data ?
   [ data.title.value, data.publisher?.value?? '' ].filter(s => s.length > 0).join(', ') :

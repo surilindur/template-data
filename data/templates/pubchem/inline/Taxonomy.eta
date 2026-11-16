@@ -8,7 +8,7 @@ const label = (await querySelect(`
   {
     ?term skos:prefLabel ?label .
   }
-`, [{ term }])).at(0)?.label
+`, [{ term }]))?.label
 %>
 
 <a rel="external" href="<%= term.value %>"><%= label?.value ?? term.value %></a>

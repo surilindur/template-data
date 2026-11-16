@@ -8,7 +8,7 @@ const title = (await querySelect(`
   {
     ?term skos:prefLabel ?title .
   }
-`, [{ term }])).at(0)?.title
+`, [{ term }]))?.title
 
 const symbol = (await querySelect(`
   PREFIX bao: <http://www.bioassayontology.org/bao#>
@@ -19,7 +19,7 @@ const symbol = (await querySelect(`
   {
     ?term bao:BAO_0002870 / sio:SIO_000300 ?symbol .
   }
-`, [{ term }])).at(0)?.symbol
+`, [{ term }]))?.symbol
 
 const organism = (await querySelect(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
@@ -29,9 +29,9 @@ const organism = (await querySelect(`
   {
     ?term up:organism ?organism .
   }
-`, [{ term }])).at(0)?.organism
+`, [{ term }]))?.organism
 
-const alternativeTitleVisualisations = (await querySelect(`
+const alternativeTitleVisualisations = (await querySelectAll(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
   PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
@@ -41,7 +41,7 @@ const alternativeTitleVisualisations = (await querySelect(`
   }
 `, [{ term }])).map(a => visualiseTerm(a.title))
 
-const pathwayVisualisations = (await querySelect(`
+const pathwayVisualisations = (await querySelectAll(`
   PREFIX bp: <http://www.biopax.org/release/biopax-level3.owl#>
   PREFIX obo: <http://purl.obolibrary.org/obo/>
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>

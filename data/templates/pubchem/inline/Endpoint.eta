@@ -17,7 +17,7 @@ const outcome = (await querySelect(`
       (vocab:unspecified "unspecified")
     }
   }
-`, [{ term }])).at(0)?.value
+`, [{ term }]))?.value
 
 const measurement = (await querySelect(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
@@ -37,7 +37,7 @@ const measurement = (await querySelect(`
     ?term ?property ?value.
     ?term rdfs:label ?label.
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 
 const name = `${measurement?.label?.value ?? ''}${measurement?.operator?.value ?? ''}${measurement?.value?.value ?? ''}`.trim()
 %>

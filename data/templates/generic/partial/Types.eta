@@ -8,7 +8,7 @@ const label = (await querySelect(`
   {
     ?term rdfs:label|skos:prefLabel ?label .
   }
-`, [{ term }])).at(0)?.label?.value ?? term.value
+`, [{ term }]))?.label?.value ?? term.value
 
 const parents = {
   [term.value]: { id: term.value, label }
@@ -18,7 +18,7 @@ const children = {
   [term.value]: { id: term.value, label }
 }
 
-const directSuperClasses = await querySelect(`
+const directSuperClasses = await querySelectAll(`
   PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
   PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
@@ -43,7 +43,7 @@ for (const bindings of directSuperClasses) {
   }
 }
 
-const directSubClasses = await querySelect(`
+const directSubClasses = await querySelectAll(`
   PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
   PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
@@ -68,7 +68,7 @@ for (const bindings of directSubClasses) {
   }
 }
 
-const directTypes = await querySelect(`
+const directTypes = await querySelectAll(`
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
   PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
   PREFIX skos: <http://www.w3.org/2004/02/skos/core#>

@@ -8,7 +8,7 @@ const title = (await querySelect(`
   {
     ?term dcterms:title ?title .
   }
-`, [{ term }])).at(0)?.title
+`, [{ term }]))?.title
 
 const match = (await querySelect(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
@@ -18,9 +18,9 @@ const match = (await querySelect(`
   {
     ?term skos:exactMatch ?match .
   }
-`, [{ term }])).at(0)?.match
+`, [{ term }]))?.match
 
-const organismVisualisations = (await querySelect(`
+const organismVisualisations = (await querySelectAll(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
   PREFIX up: <http://purl.uniprot.org/core/>
 
@@ -30,7 +30,7 @@ const organismVisualisations = (await querySelect(`
   }
 `, [{ term }])).map(b => visualiseTerm(b.organism))
 
-const componentVisualisations = (await querySelect(`
+const componentVisualisations = (await querySelectAll(`
   PREFIX bp: <http://www.biopax.org/release/biopax-level3.owl#>
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
 

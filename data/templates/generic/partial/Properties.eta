@@ -2,7 +2,7 @@
 
 const propertyLimit = 500
 
-const properties = term.termType === 'NamedNode' ? await querySelect(`
+const properties = term.termType === 'NamedNode' ? await querySelectAll(`
   SELECT DISTINCT ?property ?value WHERE {
     ?term ?property ?value .
   } LIMIT ${propertyLimit}

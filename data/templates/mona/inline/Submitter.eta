@@ -14,7 +14,7 @@ const name = (await querySelect(`
 
     BIND(CONCAT(?given_name, IF(BOUND(?family_name), " ", ""), COALESCE(?family_name, "")) AS ?name)
   }
-`, [{ term }])).at(0)?.name
+`, [{ term }]))?.name
 %>
 
 <a rel="external" href="<%= term.value %>"><%= name?.value ?? term.value %></a>

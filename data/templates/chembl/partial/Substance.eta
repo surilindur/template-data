@@ -8,7 +8,7 @@ const name = (await querySelect(`
   {
     ?term skos:prefLabel ?name .
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 
 const structuresExist = await queryAsk(`
   PREFIX ebi: <http://rdf.ebi.ac.uk/dataset/>
@@ -23,7 +23,7 @@ const structuresExist = await queryAsk(`
   }
 `, [{ term }])
 
-const descriptorVisualisations = (await querySelect(`
+const descriptorVisualisations = (await querySelectAll(`
   PREFIX ebi: <http://rdf.ebi.ac.uk/dataset/>
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
   PREFIX sio: <http://semanticscience.org/resource/>
@@ -61,7 +61,7 @@ const descriptorVisualisations = (await querySelect(`
   }
 `, [{ term }])).map(b => ({ title: b.title.value, value: visualiseTerm(b.value) }))
 
-const synonymVisualisations = (await querySelect(`
+const synonymVisualisations = (await querySelectAll(`
   PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
   SELECT DISTINCT ?name WHERE

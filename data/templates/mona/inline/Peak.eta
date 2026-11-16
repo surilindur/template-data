@@ -6,7 +6,7 @@ const label = (await querySelect(`
   SELECT DISTINCT ?label WHERE {
     ?term rdfs:label ?label .
   }
-`, [{ term }])).at(0)?.label
+`, [{ term }]))?.label
 
 const data = (await querySelect(`
   PREFIX mona: <https://idsm.elixir-czech.cz/rdf/mona/>
@@ -17,7 +17,7 @@ const data = (await querySelect(`
     ?term sio:SIO_000056 ?position .
     ?term sio:SIO_000255 / sio:SIO_000300 ?annotation .
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 %>
 
 <a rel="external" href="<%= term.value %>"><%= label?.value ?? term.value %></a>

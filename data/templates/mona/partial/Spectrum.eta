@@ -1,6 +1,6 @@
 <% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/mona/Spectrum.vm
 
-const splashVisualisations = (await querySelect(`
+const splashVisualisations = (await querySelectAll(`
   PREFIX obo: <http://purl.obolibrary.org/obo/>
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
   PREFIX mona: <https://idsm.elixir-czech.cz/rdf/mona/>
@@ -14,7 +14,7 @@ const splashVisualisations = (await querySelect(`
   }
 `, [{ term }])).map(b => visualiseTerm(b.value))
 
-const peaks = await querySelect(`
+const peaks = await querySelectAll(`
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
   PREFIX mona: <https://idsm.elixir-czech.cz/rdf/mona/>
   PREFIX sio: <http://semanticscience.org/resource/>

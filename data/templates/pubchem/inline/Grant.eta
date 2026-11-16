@@ -8,7 +8,7 @@ const number = (await querySelect(`
   {
     ?term frapo:hasGrantNumber ?number .
   }
-`, [{ term }])).at(0)?.number
+`, [{ term }]))?.number
 
 const agency = (await querySelect(`
   PREFIX frapo: <http://purl.org/cerif/frapo/>
@@ -21,7 +21,7 @@ const agency = (await querySelect(`
     ?uri vcard:fn ?name .
   }
   ORDER BY DESC(STRLEN(?name))
-`, [{ term }])).at(0)
+`, [{ term }]))
 %>
 
 <a rel="external" href="<%= term.value %>"><%= number?.value ?? term.value %></a>

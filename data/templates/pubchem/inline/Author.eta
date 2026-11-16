@@ -8,7 +8,7 @@ const name = (await querySelect(`
   {
     ?term vcard:fn ?name .
   }
-`, [{ term }])).at(0)?.name
+`, [{ term }]))?.name
 %>
 
 <a rel="external" href="<%= term.value %>"><%= name?.value ?? term.value %></a>

@@ -8,7 +8,7 @@ const compound = (await querySelect(`
   {
     ?term sio:CHEMINF_000477 ?compound .
   }
-`, [{ term }])).at(0)?.compound
+`, [{ term }]))?.compound
 %>
 
 <% if (compound) { %>

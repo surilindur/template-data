@@ -1,6 +1,6 @@
 <% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/pubchem/Protein.vm
 
-const labelVisualisations = (await querySelect(`
+const labelVisualisations = (await querySelectAll(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
   PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
@@ -10,7 +10,7 @@ const labelVisualisations = (await querySelect(`
   }
 `, [{ term }])).map(b => visualiseTerm(b.label))
 
-const organismVisualisations = (await querySelect(`
+const organismVisualisations = (await querySelectAll(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
   PREFIX up: <http://purl.uniprot.org/core/>
 
@@ -20,7 +20,7 @@ const organismVisualisations = (await querySelect(`
   }
 `, [{ term }])).map(b => visualiseTerm(b.organism))
 
-const pathwayVisualisations = (await querySelect(`
+const pathwayVisualisations = (await querySelectAll(`
   PREFIX bp: <http://www.biopax.org/release/biopax-level3.owl#>
   PREFIX obo: <http://purl.obolibrary.org/obo/>
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>

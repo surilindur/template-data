@@ -7,7 +7,7 @@ const label = (await querySelect(`
   SELECT DISTINCT ?label FROM pubchem:protein WHERE {
     ?term skos:prefLabel ?label .
   }
-`, [{ term }])).at(0)?.label
+`, [{ term }]))?.label
 
 const organism = (await querySelect(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
@@ -18,7 +18,7 @@ const organism = (await querySelect(`
     ?term up:organism ?url .
     ?url skos:prefLabel ?label .
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 %>
 
 <a rel="external" href="<%= term.value %>"><%= label?.value ?? term.value %></a>

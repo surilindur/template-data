@@ -8,7 +8,7 @@ const label = (await querySelect(`
       ?term wdt:P662 ?label .
     }
   }
-`, [{ term }])).at(0)?.label
+`, [{ term }]))?.label
 
 const structuresExist = await queryAsk(`
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>

@@ -10,7 +10,7 @@ let title = (await querySelect(`
   {
     ?term epo:titleOfInvention ?title .
   }
-`, [{ term }])).at(0)?.title
+`, [{ term }]))?.title
 
 const data = (await querySelect(`
   PREFIX epo: <http://data.epo.org/linked-data/def/patent/>
@@ -22,7 +22,7 @@ const data = (await querySelect(`
     ?term epo:publicationNumber ?number .
     ?term epo:publicationDate ?date .
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 
 if (data) {
   const year = new Date(data.date.value).getFullYear()

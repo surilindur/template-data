@@ -13,7 +13,7 @@ const data = (await querySelect(`
       ?organism up:scientificName ?organism_name .
     }
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 %>
 
 <a rel="external" href="<%= term.value %>"><%= data?.label?.value ?? term.value %></a>

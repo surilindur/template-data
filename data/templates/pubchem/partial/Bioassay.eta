@@ -8,7 +8,7 @@ const title = (await querySelect(`
   {
     ?term dcterms:title ?title .
   }
-`, [{ term }])).at(0)?.title
+`, [{ term }]))?.title
 
 const description = (await querySelect(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
@@ -21,7 +21,7 @@ const description = (await querySelect(`
     ?D rdf:type sio:SIO_000136 .
     ?D sio:SIO_000300 ?value .
   }
-`, [{ term }])).at(0)?.value
+`, [{ term }]))?.value
 
 const protocol = (await querySelect(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
@@ -34,7 +34,7 @@ const protocol = (await querySelect(`
     ?D rdf:type sio:SIO_001041 .
     ?D sio:SIO_000300 ?value .
   }
-`, [{ term }])).at(0)?.value
+`, [{ term }]))?.value
 
 const comment = (await querySelect(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
@@ -47,7 +47,7 @@ const comment = (await querySelect(`
     ?D rdf:type sio:SIO_001167.
     ?D sio:SIO_000300 ?value.
   }
-`, [{ term }])).at(0)?.value
+`, [{ term }]))?.value
 
 const pubChemUrl = term.value.replace(/.+\/AID(.+)$/, 'https://pubchem.ncbi.nlm.nih.gov/bioassay/$1')
 %>

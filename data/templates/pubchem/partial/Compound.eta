@@ -12,7 +12,7 @@ const name = (await querySelect(`
     ?D rdf:type sio:CHEMINF_000382 .
     ?D sio:SIO_000300 ?name .
   }
-`, [{ term }])).at(0)?.name
+`, [{ term }]))?.name
 
 const structuresExist = await queryAsk(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
@@ -27,7 +27,7 @@ const structuresExist = await queryAsk(`
   }
 `, [{ term }])
 
-const descriptorVisualisations = (await querySelect(`
+const descriptorVisualisations = (await querySelectAll(`
   PREFIX descriptor: <http://rdf.ncbi.nlm.nih.gov/pubchem/descriptor/>
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -65,7 +65,7 @@ const descriptorVisualisations = (await querySelect(`
   }
 `, [{ term }])).map(d => ({ title: d.title.value, value: visualiseTerm(d.value) }))
 
-const synonymVisualisations = (await querySelect(`
+const synonymVisualisations = (await querySelectAll(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
   PREFIX sio: <http://semanticscience.org/resource/>
 

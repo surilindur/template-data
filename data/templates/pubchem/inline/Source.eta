@@ -13,7 +13,7 @@ const title = (await querySelect(`
 
     BIND(COALESCE(?alternative_title, ?main_title) AS ?title)
   }
-`, [{ term }])).at(0)?.title
+`, [{ term }]))?.title
 %>
 
 <a rel="external" href="<%= term.value %>"><%= title?.value ?? term.value %></a>

@@ -11,14 +11,14 @@ const data = (await querySelect(`
 
     OPTIONAL
     {
-      ?term sio:SIO_000221 ?unit_type.
+      ?term sio:SIO_000221 ?unit_type .
       VALUES (?unit_type ?unit)
       {
         (obo:UO_0000055 "g/mol")
       }
     }
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 
 const label = `${data?.value?.value ?? ''} ${data?.unit?.value ?? ''}`.trim() || term.value
 %>

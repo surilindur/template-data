@@ -23,7 +23,7 @@ const data = (await querySelect(`
       }
     }
   }
-`, [{ term }])).at(0)
+`, [{ term }]))
 
 const label = `${data?.value?.value ?? ''} ${data?.unit?.value ?? ''}`.trim() || term.value
 %>

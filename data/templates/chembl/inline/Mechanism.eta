@@ -8,7 +8,7 @@ const description = (await querySelect(`
   {
     ?term cco:mechanismDescription ?description .
   }
-`, [{ term }])).at(0)?.description
+`, [{ term }]))?.description
 %>
 
 <a rel="external" href="<%= term.value %>"><%= description?.value ?? term.value %></a>

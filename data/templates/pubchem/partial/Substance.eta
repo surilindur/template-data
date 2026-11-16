@@ -8,7 +8,7 @@ const compound = (await querySelect(`
   {
     ?term sio:CHEMINF_000477 ?compound .
   }
-`, [{ term }])).at(0)?.compound
+`, [{ term }]))?.compound
 
 const structuresExist = compound ? await queryAsk(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
@@ -23,7 +23,7 @@ const structuresExist = compound ? await queryAsk(`
   }
 `, [{ compound }]) : false
 
-const descriptorVisualisations = compound ? (await querySelect(`
+const descriptorVisualisations = compound ? (await querySelectAll(`
   PREFIX descriptor: <http://rdf.ncbi.nlm.nih.gov/pubchem/descriptor/>
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -65,7 +65,7 @@ const descriptorVisualisations = compound ? (await querySelect(`
   value: Promise.resolve(b.value.value) /* visualiseTerm(b.value)*/
 })) : []
 
-const synonymVisualisations = compound ? (await querySelect(`
+const synonymVisualisations = compound ? (await querySelectAll(`
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
   PREFIX sio: <http://semanticscience.org/resource/>
 

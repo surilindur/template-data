@@ -8,9 +8,9 @@ const title = (await querySelect(`
   {
     ?term dcterms:title ?title .
   }
-`, [{ term }])).at(0)?.title
+`, [{ term }]))?.title
 
-const citationVisualisations = (await querySelect(`
+const citationVisualisations = (await querySelectAll(`
   PREFIX dcterms: <http://purl.org/dc/terms/>
   PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
 

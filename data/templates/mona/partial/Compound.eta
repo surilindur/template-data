@@ -1,6 +1,6 @@
 <% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/mona/Compound.vm
 
-const nameVisualisations = (await querySelect(`
+const nameVisualisations = (await querySelectAll(`
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
   PREFIX mona: <https://idsm.elixir-czech.cz/rdf/mona/>
   PREFIX sio: <http://semanticscience.org/resource/>
@@ -26,7 +26,7 @@ const structuresExist = await queryAsk(`
   }
 `, [{ term }])
 
-const descriptors = await querySelect(`
+const descriptors = await querySelectAll(`
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
   PREFIX mona: <https://idsm.elixir-czech.cz/rdf/mona/>
   PREFIX sio: <http://semanticscience.org/resource/>

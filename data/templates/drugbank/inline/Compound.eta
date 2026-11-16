@@ -6,7 +6,7 @@ const label = (await querySelect(`
   SELECT DISTINCT ?label WHERE {
     ?term rdfs:label ?label .
   }
-`, [{ term }])).at(0)?.label
+`, [{ term }]))?.label
 
 const imageUrl = term.value.replace(/.+\/DB([0-9]+)$/, 'https://idsm.elixir-czech.cz/chemweb/drugbank/compound/svg?id=$1')
 %>

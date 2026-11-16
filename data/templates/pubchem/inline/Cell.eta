@@ -8,7 +8,7 @@ const label = (await querySelect(`
   {
     ?term skos:prefLabel ?label .
   }
-`, [{ term }])).at(0)?.label
+`, [{ term }]))?.label
 
 const organism = (await querySelect(`
   PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
@@ -20,7 +20,7 @@ const organism = (await querySelect(`
     ?term up:organism ?uri .
     ?uri skos:prefLabel ?label .
   }
-`, [{ term }]))?.at(0)
+`, [{ term }]))
 %>
 
 <a rel="external" href="<%= term.value %>"><%= label?.value ?? term.value %></a>

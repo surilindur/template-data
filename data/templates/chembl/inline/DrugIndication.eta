@@ -8,7 +8,7 @@ const mesh = (await querySelect(`
   {
     ?term cco:hasMeshHeading ?mesh .
   }
-`, [{ term }])).at(0)?.mesh
+`, [{ term }]))?.mesh
 %>
 
 <a rel="external" href="<%= term.value %>"><%= mesh?.value ?? term.value %></a>
