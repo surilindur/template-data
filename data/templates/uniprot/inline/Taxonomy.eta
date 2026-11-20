@@ -1,0 +1,18 @@
+<% // Example for UniProt taxonomy visualisations
+
+const data = await querySelect(`
+  PREFIX up: <http://purl.uniprot.org/core/>
+
+  SELECT DISTINCT ?scientific_name ?mnemonic WHERE
+  {
+    ?term up:scientificName ?scientific_name .
+    ?term up:mnemonic ?mnemonic .
+  }
+`, [{ term }])
+%>
+
+<a rel="external" href="<%= term.value %>"><%= data?.scientific_name?.value ?? term.value %></a>
+
+<% if (data) { %>
+<small><%= data.mnemonic.value %></small>
+<% } %>

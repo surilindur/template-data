@@ -8,3 +8,7 @@
 <#protein> a schema:SoftwareSourceCode ;
     schema:pattern "/uniprot/[A-Z][0-9]+" ;
     schema:text <file://./inline/Protein.eta> .
+
+<#taxonomy> a schema:SoftwareSourceCode ;
+    schema:pattern "uniprot.org/taxonomy/[0-9]+" ;
+    schema:text <file://./inline/Taxonomy.eta> .

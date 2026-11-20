@@ -1,25 +1,30 @@
 <% // Example for UniProt protein visualisations
 
-const data = (await querySelect(`
+const label = (await querySelect(`
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+  SELECT DISTINCT ?label WHERE
+  {
+    ?term rdfs:label ?label .
+  }
+`, [{ term }]))?.label
+
+const organism = await querySelect(`
   PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
   PREFIX up: <http://purl.uniprot.org/core/>
 
-  SELECT DISTINCT ?label ?organism ?organism_name WHERE
+  SELECT DISTINCT ?organism ?organism_name WHERE
   {
-    ?term rdfs:label ?label .
-
-    OPTIONAL {
-      ?term up:organism ?organism .
-      ?organism up:scientificName ?organism_name .
-    }
+    ?term up:organism ?organism .
+    ?organism up:scientificName ?organism_name .
   }
-`, [{ term }]))
+`, [{ term }])
 %>
 
-<a rel="external" href="<%= term.value %>"><%= data?.label?.value ?? term.value %></a>
+<a rel="external" href="<%= term.value %>"><%= label?.value ?? term.value %></a>
 
-<% if (data?.organism) { %>
+<% if (organism) { %>
 <small>
-  <a rel="external" href="<%= data.organism.value %>"><%= data.organism_name.value %></a>
+  <a rel="external" href="<%= organism.organism.value %>"><%= organism.organism_name.value %></a>
 </small>
 <% } %>
