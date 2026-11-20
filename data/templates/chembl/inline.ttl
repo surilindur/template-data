@@ -17,6 +17,10 @@
     schema:pattern "/chembl/cellline/" ;
     schema:text <file://./inline/CellLine.eta> .
 
+<#compound> a schema:SoftwareSourceCode ;
+    schema:pattern "/chembl/(compound|molecule)/" ;
+    schema:text <file://./inline/Compound.eta> .
+
 <#drugindication> a schema:SoftwareSourceCode ;
     schema:pattern "/chembl/drugindication/" ;
     schema:text <file://./inline/DrugIndication.eta> .
