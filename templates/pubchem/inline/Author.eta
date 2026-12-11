@@ -1,0 +1,14 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/pubchem/Author.vm
+
+const name = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+
+  SELECT DISTINCT ?name FROM pubchem:author WHERE
+  {
+    ?term vcard:fn ?name .
+  }
+`, [{ term }]))?.name
+%>
+
+<a rel="external" href="<%= term.value %>" target="_blank"><%= name?.value ?? term.value %></a>

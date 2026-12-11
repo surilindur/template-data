@@ -1,0 +1,17 @@
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+<> a schema:Collection ;
+    schema:name "Generic Inline Templates" ;
+    schema:description "Collection of inline templates for visualising generic RDF terms." ;
+    schema:targetProduct <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
+
+<#literal> a schema:SoftwareSourceCode ;
+    schema:target sh:Literal ;
+    schema:pattern "^." ;
+    schema:text <file://./inline/Literal.eta> .
+
+<#namednode> a schema:SoftwareSourceCode ;
+    schema:target sh:IRI ;
+    schema:pattern "^." ;
+    schema:text <file://./inline/NamedNode.eta> .

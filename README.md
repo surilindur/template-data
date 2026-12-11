@@ -3,13 +3,11 @@
 </p>
 
 <p align="center">
-  <strong>IDSM RDF Templates</strong>
+  <strong>Template Data</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/surilindur/template-data/actions/workflows/ci.yml"><img alt="Workflow: CI" src=https://github.com/surilindur/template-data/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://coveralls.io/github/surilindur/template-data?branch=main"><img alt="Coverage: main" src="https://coveralls.io/repos/github/surilindur/template-data/badge.svg?branch=main"></a>
-  <a href="https://www.typescriptlang.org/"><img alt="TypeScript" src="https://img.shields.io/badge/%3C%2F%3E-TypeScript-%230074c1.svg"></a>
+  <a href="https://github.com/idsm-src/template-data/actions/workflows/ci.yml"><img alt="Workflow: CI" src=https://github.com/idsm-src/template-data/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="https://eta.js.org/"><img alt="EJS/Eta" src="https://img.shields.io/badge/%3C%2F%3E-EJS/Eta-%23000000.svg"></a>
   <a href="https://opensource.org/licenses/AGPL-3.0"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/License-AGPL%203.0-%23663366.svg"></a>
 </p>
@@ -19,9 +17,7 @@ an integrated small-molecule database with a focus on interoperability,
 developed and maintained at [IOCB Prague](https://www.uochb.cz/)
 as part of the [ELIXIR Czech](https://www.elixir-czech.cz/) infrastructure to support life-sciences research.
 
-**This is a prototype reimplementation. For the current producton version, see https://github.com/idsm-src/chemweb.**
-
-## Development Setup
+## Development setup
 
 This repository supports [Visual Studio Code Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers),
 which is the recommended way to open the repository and do development work.
@@ -34,75 +30,28 @@ After opening the repository in the container, install the dependencies:
 yarn install --immutable
 ```
 
-The template processing script needs to be compiled before use:
+The templates can then be prepared and validated:
 
 ```bash
-yarn run build
+yarn run prepare
+yarn run validate
 ```
 
-Then, the templates can be processed, placing the output into a single RDF file:
+The templates can also be served with the Python HTTP server for testing purposes:
 
 ```bash
-mkdir ./dist
-node ./bin/run.js process \
-    --data ./data \
-    --queries ./data \
-    --base http://localhost:8000/ \
-    --output ./dist/templates.nt
+python -m http.server -d ./dist 8000
 ```
 
-The templates can be served with the Python HTTP server for testing:
+This can be tested with `curl`:
 
 ```bash
-cd ./dist
-python -m http.server 8000
+curl http://localhost:8000/inline.nt
+curl http://localhost:8000/partial.nt
 ```
 
-The application should be reachable at `http://localhost:8000/templates.nt`.
-
-## Template context
-
-The templates, when rendered by the [template renderer](https://github.com/surilindur/template-renderer),
-will have the following context provided to them:
-
-```typescript
-import type * as RDF from "@rdfjs/types";
-
-interface ITemplateContext {
-  /**
-   * The term being visualised.
-   */
-  term: RDF.Term;
-  /**
-   * Execute the SPARQL ASK query and return the result.
-   */
-  queryAsk: (
-    query: string,
-    bindings: Record<string, RDF.NamedNode | RDF.Literal>[],
-  ) => Promise<boolean>;
-  /**
-   * Execute the SPARQL SELECT query and return the first bindings as record.
-   */
-  querySelect: (
-    query: string,
-    bindings: Record<string, RDF.NamedNode | RDF.Literal>[],
-  ) => Promise<Record<string, RDF.Term> | undefined>;
-  /**
-   * Execute the SPARQL SELECT query and return all bindings as an array or records.
-   */
-  querySelectAll: (
-    query: string,
-    bindings: Record<string, RDF.NamedNode | RDF.Literal>[],
-  ) => Promise<Record<string, RDF.Term>[]>;
-  /**
-   * Generate an HTML visualisation of the term.
-   */
-  visualiseTerm: (term: RDF.Term) => Promise<string>;
-}
-```
-
-Errors during template rendering are displayed to the user by the rendering library,
-and handling of errors is thus not necessary within the templates themselves.
+The [template rendering library](https://github.com/idsm-src/template-renderer)
+contains more information on the context available to templates.
 
 ## Issues
 

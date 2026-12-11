@@ -1,5 +1,0 @@
-@prefix schema: <https://schema.org/> .
-
-<> a schema:Collection ;
-    schema:name "Templates" ;
-    schema:description "Collection of EJS templates for visualising RDF terms in HTML." .

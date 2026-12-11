@@ -1,0 +1,30 @@
+<% // Example for UniProt protein visualisations
+
+const label = (await querySelect(`
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+  SELECT DISTINCT ?label WHERE
+  {
+    ?term rdfs:label ?label .
+  }
+`, [{ term }]))?.label
+
+const organism = await querySelect(`
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+  PREFIX up: <http://purl.uniprot.org/core/>
+
+  SELECT DISTINCT ?organism ?organism_name WHERE
+  {
+    ?term up:organism ?organism .
+    ?organism up:scientificName ?organism_name .
+  }
+`, [{ term }])
+%>
+
+<a rel="external" href="<%= term.value %>" target="_blank"><%= label?.value ?? term.value %></a>
+
+<% if (organism) { %>
+<small>
+  <a rel="external" href="<%= organism.organism.value %>" target="_blank"><%= organism.organism_name.value %></a>
+</small>
+<% } %>

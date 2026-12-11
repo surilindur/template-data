@@ -1,0 +1,17 @@
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+<> a schema:Collection ;
+    schema:name "Generic Partial Templates" ;
+    schema:description "Collection of partial templates for visualising generic RDF terms." ;
+    schema:targetProduct <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
+
+<#properties> a schema:SoftwareSourceCode ;
+    schema:target sh:IRI ;
+    schema:pattern "^[a-z]+:" ;
+    schema:text <file://./partial/Properties.eta> .
+
+<#types> a schema:SoftwareSourceCode ;
+    schema:target sh:IRI ;
+    schema:pattern "^[a-z]+:" ;
+    schema:text <file://./partial/Types.eta> .

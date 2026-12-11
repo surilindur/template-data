@@ -1,0 +1,10 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "MolMeDB Inline Templates" ;
+    schema:description "Collection of inline templates for visualising entities from the MolMeDB dataset." ;
+    schema:targetProduct <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
+
+<#mol> a schema:SoftwareSourceCode ;
+    schema:pattern "identifiers.org/molmedb/MM" ;
+    schema:text <file://./inline/Mol.eta> .

@@ -1,0 +1,33 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/pubchem/Grant.vm
+
+const number = (await querySelect(`
+  PREFIX frapo: <http://purl.org/cerif/frapo/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?number FROM pubchem:grant WHERE
+  {
+    ?term frapo:hasGrantNumber ?number .
+  }
+`, [{ term }]))?.number
+
+const agency = (await querySelect(`
+  PREFIX frapo: <http://purl.org/cerif/frapo/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX vcard: <http://www.w3.org/2006/vcard/ns#>
+
+  SELECT DISTINCT ?uri ?name FROM pubchem:grant FROM pubchem:organization WHERE
+  {
+    ?term frapo:hasFundingAgency ?uri .
+    ?uri vcard:fn ?name .
+  }
+  ORDER BY DESC(STRLEN(?name))
+`, [{ term }]))
+%>
+
+<a rel="external" href="<%= term.value %>" target="_blank"><%= number?.value ?? term.value %></a>
+
+<% if (agency) { %>
+<small>
+  <a rel="external" href="<%= agency.uri.value %>" target="_blank"><%= agency.name.value %></a>
+</small>
+<% } %>

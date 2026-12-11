@@ -1,0 +1,18 @@
+<% // Example template for PDB datablock
+
+const data = await querySelect(`
+  PREFIX dc: <http://purl.org/dc/elements/1.1/>
+  PREFIX dcterms: <http://purl.org/dc/terms/>
+
+  SELECT DISTINCT ?title ?identifier WHERE {
+    ?term dc:title ?title .
+    ?term dcterms:identifier ?identifier .
+  }
+`, [{ term }])
+%>
+
+<a rel="external" href="<%= term.value %>" target="_blank"><%= data?.title?.value ?? term.value %></a>
+
+<% if (data) { %>
+<small><%= data.identifier.value %></small>
+<% } %>

@@ -1,3 +1,4 @@
+.vitest/
 .yarn/
 coverage/
 dist/

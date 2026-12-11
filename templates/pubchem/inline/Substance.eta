@@ -1,0 +1,18 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/pubchem/Substance.vm
+
+const compound = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX sio: <http://semanticscience.org/resource/>
+
+  SELECT DISTINCT ?compound FROM pubchem:substance WHERE
+  {
+    ?term sio:CHEMINF_000477 ?compound .
+  }
+`, [{ term }]))?.compound
+%>
+
+<% if (compound) { %>
+<%~ await visualiseTerm(compound) %>
+<% } else { %>
+<a rel="external" href="<%= term.value %>" target="_blank"><%= term.value %></a>
+<% } %>

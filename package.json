@@ -2,34 +2,33 @@
   "name": "@idsm-src/template-data",
   "version": "0.1.0",
   "private": true,
-  "bin": {
-    "templates": "./bin/run.js"
-  },
   "files": [
     "dist/*.nt"
   ],
   "type": "module",
   "scripts": {
-    "build": "tsc --project tsconfig.build.json",
     "format": "oxfmt",
     "lint": "oxlint",
-    "test": "vitest run --project node --coverage"
-  },
-  "dependencies": {
-    "@oclif/core": "^5.0.0",
-    "oxigraph": "^0.5.0"
+    "prepare": "yarn run prepare:inline && yarn run prepare:partial",
+    "prepare:inline": "node ./scripts/process.ts --data ./templates --queries ./queries --base https://idsm-src.github.io/templates/ --output ./dist/inline.nt --include 'inline.ttl$'",
+    "prepare:partial": "node ./scripts/process.ts --data ./templates --queries ./queries --base https://idsm-src.github.io/templates/ --output ./dist/partial.nt --include 'partial.ttl$'",
+    "test": "vitest run --project node --coverage",
+    "validate": "yarn run validate:inline && yarn run validate:partial",
+    "validate:inline": "node ./scripts/validate.ts --data dist/inline.nt --shapes shapes/template.ttl",
+    "validate:partial": "node ./scripts/validate.ts --data dist/partial.nt --shapes shapes/template.ttl"
   },
   "devDependencies": {
     "@rdfjs/types": "^2.0.0",
+    "@rudof/rudof": "^0.3.0",
     "@types/node": "^26.0.0",
     "@vitest/coverage-istanbul": "^5.0.0",
     "eta": "^4.0.0",
-    "oclif": "^6.0.0",
-    "oxfmt": "^0.74.0",
+    "oxfmt": "^0.80.0",
+    "oxigraph": "^0.5.0",
     "oxlint": "^1.0.0",
     "typescript": "^6.0.0",
     "vite": "^8.0.0",
     "vitest": "^5.0.0"
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.19.0"
 }

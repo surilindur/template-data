@@ -1,0 +1,47 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/pubchem/ConservedDomain.vm
+
+const title = (await querySelect(`
+  PREFIX dcterms: <http://purl.org/dc/terms/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?title FROM pubchem:conserveddomain WHERE
+  {
+    ?term dcterms:title ?title .
+  }
+`, [{ term }]))?.title
+
+const abstract = (await querySelect(`
+  PREFIX dcterms: <http://purl.org/dc/terms/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?abstract FROM pubchem:conserveddomain WHERE
+  {
+    ?term dcterms:abstract ?abstract .
+  }
+`, [{ term }]))?.abstract
+
+const pubChemUrl = term.value.replace(/.+\/PSSMID(.+)$/, 'https://www.ncbi.nlm.nih.gov/Structure/cdd/cddsrv.cgi?uid=$1')
+%>
+
+<table>
+  <tbody>
+    <tr>
+      <th>PubChem</th>
+      <td>
+        <a rel="external" href="<%= pubChemUrl %>" target="_blank"><%= pubChemUrl %></a>
+      </td>
+    </tr>
+    <% if (title) { %>
+    <tr>
+      <th>Title</th>
+      <td><%~ await visualiseTerm(title) %></td>
+    </tr>
+    <% } %>
+    <% if (abstract) { %>
+    <tr>
+      <th>Abstract</th>
+      <td><%~ await visualiseTerm(abstract) %></td>
+    </tr>
+    <% } %>
+  </tbody>
+</table>

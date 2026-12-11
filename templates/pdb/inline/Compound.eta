@@ -1,0 +1,6 @@
+<% // Example template for PDB compound
+
+const linkUrl = term.value.replace(/.+\/([A-Z0-9]+)$/, 'https://www.ebi.ac.uk/pdbe-srv/pdbechem/chemicalCompound/show/$1')
+%>
+
+<a rel="external" href="<%= linkUrl %>" target="_blank"><%= term.value %></a>

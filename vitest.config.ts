@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     coverage: {
       provider: "istanbul",
-      include: ["src/**/*.ts", "bin/**/*.ts"],
+      include: ["scripts/**/*.ts"],
       thresholds: {
         lines: 100,
         autoUpdate: true,
