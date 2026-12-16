@@ -1,0 +1,14 @@
+<% // Example template for MolMeDB
+
+const label = (await querySelect(`
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+  SELECT DISTINCT ?label WHERE {
+    ?term rdfs:label ?label .
+  }
+`, [{ term }]))?.label
+
+const linkUrl = term.value.replace(/.+\/(MM[0-9]+)$/, 'https://molmedb.upol.cz/mol/$1')
+%>
+
+<a rel="external" href="<%= linkUrl %>" target="_blank" title="opens in new tab"><%= label?.value ?? term.value %></a>

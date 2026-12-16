@@ -1,0 +1,66 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "PubChem Inline Templates" ;
+    schema:description "Collection of inline templates for visualising entities from the PubChem dataset." ;
+    schema:targetProduct <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
+
+<#author> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/author/" ;
+    schema:text <file://./inline/Author.eta> .
+
+<#book> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/book/" ;
+    schema:text <file://./inline/Book.eta> .
+
+<#cell> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/cell/" ;
+    schema:text <file://./inline/Cell.eta> .
+
+<#compound> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/compound/" ;
+    schema:text <file://./inline/Compound.eta> .
+
+<#compounddescriptor> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/compounddescriptor/" ;
+    schema:text <file://./inline/CompoundDescriptor.eta> .
+
+<#endpoint> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/endpoint/" ;
+    schema:text <file://./inline/Endpoint.eta> .
+
+<#gene> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/gene/" ;
+    schema:text <file://./inline/Gene.eta> .
+
+<#grant> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/grant/" ;
+    schema:text <file://./inline/Grant.eta> .
+
+<#patent> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/patent/" ;
+    schema:text <file://./inline/Patent.eta> .
+
+<#pathway> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/pathway/" ;
+    schema:text <file://./inline/Pathway.eta> .
+
+<#protein> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/protein/" ;
+    schema:text <file://./inline/Protein.eta> .
+
+<#reference> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/reference/" ;
+    schema:text <file://./inline/Reference.eta> .
+
+<#source> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/source/" ;
+    schema:text <file://./inline/Source.eta> .
+
+<#substance> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/substance/" ;
+    schema:text <file://./inline/Substance.eta> .
+
+<#taxonomy> a schema:SoftwareSourceCode ;
+    schema:pattern "/pubchem/taxonomy/" ;
+    schema:text <file://./inline/Taxonomy.eta> .

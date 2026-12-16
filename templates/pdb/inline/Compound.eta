@@ -1,0 +1,7 @@
+<% // Example template for PDB compound
+
+const id = term.value.match(/.+\/([A-Z0-9]+)$/)?.[1] ?? term.value
+const linkUrl = `https://www.ebi.ac.uk/pdbe-srv/pdbechem/chemicalCompound/show/${id}`
+%>
+
+<a rel="external" href="<%= linkUrl %>" target="_blank" title="opens in new tab"><%= id %></a>

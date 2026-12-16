@@ -1,0 +1,14 @@
+# Lower the target URIs to template level.
+
+PREFIX schema: <https://schema.org/>
+
+INSERT
+{
+    ?template schema:targetProduct ?endpoint .
+}
+WHERE
+{
+    ?template a schema:SoftwareSourceCode .
+    ?template schema:isPartOf ?collection .
+    ?collection schema:targetProduct ?endpoint .
+}

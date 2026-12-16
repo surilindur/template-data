@@ -1,0 +1,21 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/mona/Library.vm
+
+const description = (await querySelect(`
+  PREFIX dcterms: <http://purl.org/dc/terms/>
+  PREFIX mona: <https://idsm.elixir-czech.cz/rdf/mona/>
+
+  SELECT DISTINCT ?description FROM mona: WHERE
+  {
+    ?term dcterms:description ?description .
+  }
+`, [{ term }]))?.description
+%>
+
+<% if (description) { %>
+<h2>Description</h2>
+
+<dl>
+  <dt>Value</dt>
+  <dd class="prewrap"><%= description.value %></dd>
+</dl>
+<% } %>

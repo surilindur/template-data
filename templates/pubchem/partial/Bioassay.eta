@@ -1,0 +1,79 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/pubchem/Bioassay.vm
+
+const title = (await querySelect(`
+  PREFIX dcterms: <http://purl.org/dc/terms/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?title FROM pubchem:bioassay WHERE
+  {
+    ?term dcterms:title ?title .
+  }
+`, [{ term }]))?.title
+
+const description = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX sio: <http://semanticscience.org/resource/>
+
+  SELECT DISTINCT ?value FROM pubchem:bioassay WHERE
+  {
+    ?D sio:SIO_000011 ?term .
+    ?D rdf:type sio:SIO_000136 .
+    ?D sio:SIO_000300 ?value .
+  }
+`, [{ term }]))?.value
+
+const protocol = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX sio: <http://semanticscience.org/resource/>
+
+  SELECT DISTINCT ?value FROM pubchem:bioassay WHERE
+  {
+    ?D sio:SIO_000011 ?term .
+    ?D rdf:type sio:SIO_001041 .
+    ?D sio:SIO_000300 ?value .
+  }
+`, [{ term }]))?.value
+
+const comment = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX sio: <http://semanticscience.org/resource/>
+
+  SELECT DISTINCT ?value FROM pubchem:bioassay WHERE
+  {
+    ?D sio:SIO_000011 ?term.
+    ?D rdf:type sio:SIO_001167.
+    ?D sio:SIO_000300 ?value.
+  }
+`, [{ term }]))?.value
+
+const values = [description, protocol, comment].filter(v => v !== undefined)
+
+const pubChemUrl = term.value.replace(/.+\/AID(.+)$/, 'https://pubchem.ncbi.nlm.nih.gov/bioassay/$1')
+%>
+
+<h1>
+  <%= title?.value ?? pubChemUrl %>
+  <small>
+    [<a rel="external" href="<%= pubChemUrl %>" target="_blank" title="opens in new tab">PubChem</a>]
+  </small>
+</h1>
+
+<% if (values.length > 0) { %>
+<dl>
+  <% if (description) { %>
+  <dt>Description</dt>
+  <dd class="prewrap"><%= description.value %></dd>
+  <% } %>
+  <% if (protocol) { %>
+  <dt>Protocol</dt>
+  <dd class="prewrap"><%= protocol.value %></dd>
+  <% } %>
+  <% if (comment) { %>
+  <dt>Comment</dt>
+  <dd class="prewrap"><%= comment.value %></dd>
+  <% } %>
+</dl>
+<% } %>

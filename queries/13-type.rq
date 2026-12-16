@@ -1,0 +1,18 @@
+# Add template type inferred from URI
+
+PREFIX schema: <https://schema.org/>
+
+INSERT
+{
+    ?template schema:codeSampleType ?template_type .
+}
+WHERE
+{
+    ?template a schema:SoftwareSourceCode .
+
+    BIND(IF(CONTAINS(STR(?template), "/inline#"), "inline", "partial") AS ?template_type)
+
+    FILTER NOT EXISTS {
+        ?template schema:codeSampleType ?existing_type .
+    }
+}

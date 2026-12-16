@@ -1,0 +1,14 @@
+# Add modification date to every collection.
+
+PREFIX schema: <https://schema.org/>
+
+INSERT
+{
+    ?collection schema:dateModified ?current_time .
+}
+WHERE
+{
+    ?collection a schema:Collection .
+
+    BIND(NOW() AS ?current_time)
+}

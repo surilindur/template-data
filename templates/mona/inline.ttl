@@ -1,0 +1,30 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "MoNA Inline Templates" ;
+    schema:description "Collection of inline templates for visualising entities from the MoNA dataset." ;
+    schema:targetProduct <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
+
+<#compound> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_CMPD$" ;
+    schema:text <file://./inline/Compound.eta> .
+
+<#descriptor> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_DESC$" ;
+    schema:text <file://./inline/Descriptor.eta> .
+
+<#experiment> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_EXP$" ;
+    schema:text <file://./inline/Experiment.eta> .
+
+<#peak> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_PEAK$" ;
+    schema:text <file://./inline/Peak.eta> .
+
+<#submitter> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_submitter$" ;
+    schema:text <file://./inline/Submitter.eta> .
+
+<#typeddescriptor> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_TDES$" ;
+    schema:text <file://./inline/TypedDescriptor.eta> .

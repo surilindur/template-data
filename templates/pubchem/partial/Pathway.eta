@@ -1,0 +1,69 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/pubchem/Pathway.vm
+
+const title = (await querySelect(`
+  PREFIX dcterms: <http://purl.org/dc/terms/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?title FROM pubchem:pathway WHERE
+  {
+    ?term dcterms:title ?title .
+  }
+`, [{ term }]))?.title
+
+const match = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+  SELECT DISTINCT ?match FROM pubchem:pathway WHERE
+  {
+    ?term skos:exactMatch ?match .
+  }
+`, [{ term }]))?.match
+
+const organismVisualisations = (await querySelectAll(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX up: <http://purl.uniprot.org/core/>
+
+  SELECT DISTINCT ?organism FROM pubchem:pathway WHERE
+  {
+    ?term up:organism ?organism .
+  }
+`, [{ term }])).map(b => visualiseTerm(b.organism))
+
+const componentVisualisations = (await querySelectAll(`
+  PREFIX bp: <http://www.biopax.org/release/biopax-level3.owl#>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?component FROM pubchem:pathway WHERE
+  {
+    ?term bp:pathwayComponent ?component .
+  }
+`, [{ term }])).map(b => visualiseTerm(b.component))
+%>
+
+<h1>
+  <%= title?.value ?? term.value %>
+  <% if (match) { %>
+  <small>
+    [<a rel="external" href="<%= match.value %>" target="_blank" title="opens in new tab">Source</a>]
+  </small>
+  <% } %>
+</h1>
+
+<% if (organismVisualisations.length > 0) { %>
+<dl>
+  <dt>Organisms</dt>
+  <% for (const visualisation of organismVisualisations) { %>
+  <dd><%~ await visualisation %></dd>
+  <% } %>
+</dl>
+<% } %>
+
+<% if (componentVisualisations.length > 0) { %>
+<dl>
+  <dt>Components</dt>
+  <% for (const visualisation of componentVisualisations) { %>
+  <dd><%~ await visualisation %></dd>
+  <% } %>
+</dl>
+<% } %>

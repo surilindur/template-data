@@ -1,0 +1,26 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "MoNA Partial Templates" ;
+    schema:description "Collection of partial templates for visualising entities from the MoNA dataset." ;
+    schema:targetProduct <https://idsm.elixir-czech.cz/sparql/endpoint/idsm> .
+
+<#compound> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_CMPD$" ;
+    schema:text <file://./partial/Compound.eta> .
+
+<#experiment> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_EXP$" ;
+    schema:text <file://./partial/Experiment.eta> .
+
+<#library> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_library$" ;
+    schema:text <file://./partial/Library.eta> .
+
+<#spectrum> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_MS$" ;
+    schema:text <file://./partial/Spectrum.eta> .
+
+<#submitter> a schema:SoftwareSourceCode ;
+    schema:pattern "/mona/.+_submitter$" ;
+    schema:text <file://./partial/Submitter.eta> .

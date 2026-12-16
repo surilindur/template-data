@@ -1,0 +1,35 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/pubchem/Reference.vm
+
+const title = (await querySelect(`
+  PREFIX dcterms: <http://purl.org/dc/terms/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?title FROM pubchem:reference WHERE
+  {
+    ?term dcterms:title ?title .
+  }
+`, [{ term }]))?.title
+
+const citationVisualisations = (await querySelectAll(`
+  PREFIX dcterms: <http://purl.org/dc/terms/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?citation FROM pubchem:reference WHERE
+  {
+    ?term dcterms:bibliographicCitation ?citation .
+  }
+`, [{ term }])).map(b => visualiseTerm(b.citation))
+%>
+
+<h1>
+  <%= title?.value ?? term.value %>
+</h1>
+
+<% if (citationVisualisations.length > 0) { %>
+<dl>
+  <dt>Citations</dt>
+  <% for (const visualisation of citationVisualisations) { %>
+  <dd><%~ await visualisation %></dd>
+  <% } %>
+</dl>
+<% } %>

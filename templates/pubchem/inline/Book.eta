@@ -1,0 +1,22 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/pubchem/Book.vm
+
+const data = (await querySelect(`
+  PREFIX dcterms: <http://purl.org/dc/terms/>
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+
+  SELECT DISTINCT ?title ?publisher FROM pubchem:book WHERE
+  {
+    ?term dcterms:title ?title .
+
+    OPTIONAL {
+      ?term dcterms:publisher ?publisher .
+    }
+  }
+`, [{ term }]))
+
+const label = data ?
+  [ data.title.value, data.publisher?.value?? '' ].filter(s => s.length > 0).join(', ') :
+  term.value
+%>
+
+<a rel="external" href="<%= term.value %>" target="_blank" title="opens in new tab"><%= label %></a>

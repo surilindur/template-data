@@ -1,0 +1,4 @@
+*.eta linguist-detectable=true linguist-language=EJS
+*.ejs linguist-detectable=true linguist-language=EJS
+*.ttl linguist-detectable=true linguist-language=Turtle
+*.rq linguist-detectable=true linguist-language=SPARQL

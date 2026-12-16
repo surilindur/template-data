@@ -1,0 +1,6 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/page/drugbank/Compound.vm
+
+const imageUrl = term.value.replace(/.+\/DB(.+)$/, 'https://idsm.elixir-czech.cz/chemweb/drugbank/compound/svg?id=$1')
+%>
+
+<img src="<%= imageUrl %>" alt="" aria-hidden="true">

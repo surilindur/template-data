@@ -1,0 +1,10 @@
+@prefix schema: <https://schema.org/> .
+
+<> a schema:Collection ;
+    schema:name "Rhea Inline Templates" ;
+    schema:description "Collection of inline templates for visualising entities from the Rhea dataset." ;
+    schema:targetProduct <https://sparql.rhea-db.org/sparql> .
+
+<#reaction> a schema:SoftwareSourceCode ;
+    schema:pattern "rdf.rhea-db.org/[0-9]+" ;
+    schema:text <file://./inline/Reaction.eta> .

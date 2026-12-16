@@ -1,0 +1,30 @@
+<% // https://github.com/idsm-src/server/blob/develop/service/src/main/webapp/templates/item/pubchem/Protein.vm
+
+const label = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+  SELECT DISTINCT ?label FROM pubchem:protein WHERE {
+    ?term skos:prefLabel ?label .
+  }
+`, [{ term }]))?.label
+
+const organism = (await querySelect(`
+  PREFIX pubchem: <http://rdf.ncbi.nlm.nih.gov/pubchem/>
+  PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+  PREFIX up: <http://purl.uniprot.org/core/>
+
+  SELECT DISTINCT ?url ?label FROM pubchem:protein FROM pubchem:taxonomy WHERE {
+    ?term up:organism ?url .
+    ?url skos:prefLabel ?label .
+  }
+`, [{ term }]))
+%>
+
+<a rel="external" href="<%= term.value %>" target="_blank" title="opens in new tab"><%= label?.value ?? term.value %></a>
+
+<% if (organism) { %>
+<small>
+  <a rel="external" href="<%= organism.url.value %>" target="_blank" title="opens in new tab"><%= organism.label.value %></a>
+</small>
+<% } %>

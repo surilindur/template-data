@@ -1,0 +1,12 @@
+<% // Generic template for URIs
+
+const label = (await querySelect(`
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+  SELECT DISTINCT ?label WHERE {
+    ?term rdfs:label ?label .
+  }
+`, [{ term }]))?.label
+%>
+
+<a rel="external" href="<%= term.value %>" target="_blank" title="opens in new tab"><%= label?.value ?? term.value %></a>

@@ -1,0 +1,20 @@
+<% // Example for Rhea reaction visualisation
+
+const data = await querySelect(`
+  PREFIX rhea: <http://rdf.rhea-db.org/>
+
+  SELECT DISTINCT ?accession ?equation WHERE
+  {
+    ?term rhea:accession ?accession .
+    ?term rhea:htmlEquation ?equation .
+  }
+`, [{ term }])
+%>
+
+<a rel="external" href="<%= term.value %>" target="_blank" title="opens in new tab"><%~ data?.equation?.value ?? term.value %></a>
+
+<% if (data) { %>
+<small>
+  <%= data.accession.value %>
+</small>
+<% } %>
